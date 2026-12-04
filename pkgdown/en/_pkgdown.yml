@@ -255,6 +255,18 @@ reference:
       - kit_keep_if_changed
       - kit_tick_ms
       - kit_file_cache
+  - title: Chat panel
+    desc: A side panel for talking to a model, the blocks of a turn, a summary card and meters; talking to the model stays in the app.
+    contents:
+      - kit_chat_panel
+      - kit_chat_input
+      - kit_chat_clear
+      - kit_chat_open
+      - kit_chat_blocks
+      - kit_chat_summary
+      - kit_meter
+      - kit_safe_markdown
+      - kit_chat_demo
   - title: Page behavior
     desc: Scroll to the result, open collapsed sections, warn before leaving.
     contents:

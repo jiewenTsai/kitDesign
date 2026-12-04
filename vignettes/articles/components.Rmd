@@ -377,6 +377,45 @@ tab <- kit_run_tab_server(
 list(state = tab$state)                                        # 步驟分頁打 ✓ 用
 ```
 
+## 對話側欄（Chat）
+
+和模型對話的側欄：`kit_chat_panel()` 是下方角落的圓鈕和側欄，一頁一個（這一頁不放，不然它會一直浮在畫面上）。
+側欄裡一輪一輪的對話用下面這些區塊畫；送出什麼、回來什麼由 app 決定。
+在自己的電腦上試整個側欄：`kitDesign::kit_chat_demo()`。
+
+::: {.kit-live}
+```{r}
+kit_chat_turn(
+  kit_chat_user("幫我跑關卡", when = "12/05 10:02"),
+  kit_chat_tools(c("讀了 plan.md", "跑了 Rscript gates.R")),
+  kit_chat_reply("第 2 關**沒過**：稻草人太弱。效果量 0.12，門檻是 0.2。"),
+  kit_chat_status("完成", "41 秒", "這一輪 US$0.12"),
+  kit_chat_alert("被擋下的動作", div(code("rm -rf out/"), kit_button("allow", "允許一次再試"))),
+  kit_chat_summary("wait", result = "第 2 關沒過", ask = "要換哪一個稻草人？",
+                   options = c("保留原本的", "換成更強的"), suggest = "換成更強的：審稿人一定會問。")
+)
+kit_meter("內容 92k / 200k", 46)
+kit_meter("本週用量", 85, note = "12/08 09:00 重置")
+```
+:::
+
+app 裡（ui 與 server）：
+
+```r
+ui <- kit_page("…",
+  kit_chat_panel("chat", uiOutput("chat_log"), title = "和模型對話",
+                 meta = uiOutput("chat_meta"),
+                 input = kit_chat_input("chat", kit_button("chat_stop", "停止"))))
+
+server <- function(input, output, session) {
+  observeEvent(input$chat_submit, {
+    send_to_model(input$chat_submit$text)   # app 自己的
+    kit_chat_clear("chat")
+  })
+  output$chat_log <- renderUI(lapply(turns(), draw_turn))   # 用上面的區塊畫
+}
+```
+
 ## 模組（有狀態的元件）
 
 下面四個元件要在 Shiny 裡才會動（哪一步打開、按鈕能不能按、分頁的 ✓），

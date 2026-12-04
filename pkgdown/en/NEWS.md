@@ -1,3 +1,30 @@
+# kitDesign 0.10.0 (2026-12-05)
+
+minor: a chat side panel (moved over from treehouse: only the look and the browser side; talking to the model stays in the app); purely additive, apps need no changes, and existing components look and behave exactly as before.
+
+## Chat panel
+
+* `kit_chat_panel(id, ..., title, sub, meta, input, fab_state, side)`: a side panel opened by a round button in a bottom
+  corner, with a title bar (wider, close), a line of facts, the conversation, which scrolls, and the input box; on wide
+  screens the page moves aside. The browser remembers whether it was open and wide; `input$<id>_open` says whether the
+  panel is open, and outputs inside a closed panel are not drawn. One panel per page.
+* `kit_chat_input(id, ..., placeholder, send_label, rows)`: the input box and a row of buttons. The send button or
+  Ctrl/Cmd + Enter sets `input$<id>_submit` (`text`, `n`); the text stays in the box until the server calls
+  `kit_chat_clear()`, so a message the app refuses is not lost.
+* `kit_chat_clear(id)`, `kit_chat_open(id, open)`: clear the input box, or open or close the panel, from the server;
+  they work inside modules.
+* Blocks of a turn: `kit_chat_turn()`, `kit_chat_user()` (as typed), `kit_chat_reply()` (safe Markdown),
+  `kit_chat_tools()` (what was done, in small monospace), `kit_chat_note()`, `kit_chat_wait()`, `kit_chat_status()`,
+  `kit_chat_alert()` (a refused action, a job waiting to start).
+* `kit_chat_summary(status, result, ask, options, suggest)`: the card at the end of a turn; on the latest turn the
+  choices are buttons that answer with one click.
+* `kit_meter(label, pct, note)`: a meter (context window, weekly usage), yellow from 50%, red from 80%.
+* `kit_safe_markdown(text)`: Markdown for text from a model: raw HTML is shown as text, only web and mail links stay
+  (opening in a new tab), wide tables scroll in their own box, and formulas are kept for MathJax (typeset when the app
+  loads it). Needs commonmark (Suggests); without it the text is shown as it is.
+* The conversation follows new text to the end, and stays put while the user has scrolled up to read.
+* `kit_chat_demo()`: a demo app that echoes instead of calling a model, to see and try the panel.
+
 # kitDesign 0.9.0 (2026-12-05)
 
 minor: server helpers that keep an app quiet when idle, plus a line diff and a notice with an action (moved over from treehouse); purely additive, apps need no changes, and existing components look and behave exactly as before.

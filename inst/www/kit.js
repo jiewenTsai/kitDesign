@@ -16,6 +16,9 @@
  *  9. 「複製」按鈕（.kit-copy）：複製下一個元素（程式碼框）的文字，按了顯示「已複製」1.5 秒。
  * 10. kit_visible：分頁在前面是 TRUE、藏到後面是 FALSE（kit_tick_ms() 用它在後面時放慢計時）。
  * 11. 差異列（kit_diff_ui()）標題上的按鈕：按了不會打開或收起那一列。
+ * 12. 對話側欄（kit_chat_panel()）：開關、加寬（瀏覽器記住）、送出（input$<id>_submit）、
+ *     kit-chat 訊息（kit_chat_clear()、kit_chat_open()）、摘要卡的選項按鈕、新內容出來時捲到最下面。
+ * 13. 輸出裡的公式（kit_safe_markdown() 的 .kit-math）：app 有載 MathJax 時，畫好就排版。
  */
 (function() {
   var $ = window.jQuery;
@@ -210,6 +213,7 @@
       el.scrollIntoView({block: 'start', behavior: reduce ? 'auto' : 'smooth'});
     });
     Shiny.addCustomMessageHandler('kit-unload-guard', function(on) { guard = !!on; });
+    Shiny.addCustomMessageHandler('kit-chat', chatMessage);
   }
   register();
 
@@ -224,6 +228,122 @@
     var t = e.target;
     if (t && t.closest && t.closest('.kit-diff > summary .kit-diff-action')) e.preventDefault();
   }, true);
+
+  // 12. 對話側欄
+  //     一頁一個。開著的時候 body 加 .kit-chat-open，寬螢幕時頁面讓出位置（CSS）。
+  //     開關和加寬存在瀏覽器（localStorage，每個 id 各一份），重新整理後照舊。
+  //     開或關時對面板發 shown／hidden：Shiny 重新算裡面的 output 看不看得到，關著時不畫。
+  function chatStore(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function chatLoad(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function chatPanel(id) { return document.getElementById(id + '_panel'); }
+  function chatToEnd(id) {
+    var s = document.getElementById(id + '_scroll');
+    if (s) s.scrollTop = s.scrollHeight;
+  }
+  function chatToggle(id, open, quiet) {
+    var p = chatPanel(id);
+    if (!p) return;
+    if (open === undefined || open === null) open = !p.classList.contains('kit-chat-is-open');
+    open = !!open;
+    p.classList.toggle('kit-chat-is-open', open);
+    document.body.classList.toggle('kit-chat-open', open);
+    document.body.classList.toggle('kit-chat-open-right', open && p.getAttribute('data-side') === 'right');
+    var f = document.getElementById(id + '_fab');
+    if (f) f.setAttribute('aria-expanded', open ? 'true' : 'false');
+    chatStore('kitChat:' + id + ':open', open ? '1' : '0');
+    if (window.Shiny && Shiny.setInputValue) Shiny.setInputValue(id + '_open', open);
+    if ($) $(p).trigger(open ? 'shown' : 'hidden');
+    if (open) {
+      setTimeout(function() {
+        var t = document.getElementById(id + '_text');
+        if (t && !quiet) t.focus();
+        chatToEnd(id);
+      }, 120);
+    } else if (f && !quiet) {
+      f.focus();
+    }
+    setTimeout(resizeWidgets, 60);
+  }
+  function chatWide(id, wide) {
+    var p = chatPanel(id);
+    if (!p) return;
+    if (wide === undefined || wide === null) wide = !p.classList.contains('kit-chat-is-wide');
+    wide = !!wide;
+    p.classList.toggle('kit-chat-is-wide', wide);
+    document.body.classList.toggle('kit-chat-wide', wide);
+    chatStore('kitChat:' + id + ':wide', wide ? '1' : '0');
+    setTimeout(resizeWidgets, 60);
+  }
+  // 送出：文字跟著這一下一起送，還在打的字不會掉；清空由伺服器決定（kit_chat_clear()）
+  function chatSend(id) {
+    var t = document.getElementById(id + '_text');
+    if (!t || !t.value.trim() || !window.Shiny || !Shiny.setInputValue) return;
+    Shiny.setInputValue(id + '_submit', {text: t.value, n: Math.random()}, {priority: 'event'});
+  }
+  function chatAttr(e, name) {
+    var el = e.target && e.target.closest ? e.target.closest('[' + name + ']') : null;
+    return el ? {el: el, id: el.getAttribute(name)} : null;
+  }
+  document.addEventListener('click', function(e) {
+    var a;
+    if ((a = chatAttr(e, 'data-kit-chat-toggle'))) return chatToggle(a.id, true);
+    if ((a = chatAttr(e, 'data-kit-chat-close'))) return chatToggle(a.id, false);
+    if ((a = chatAttr(e, 'data-kit-chat-wide'))) return chatWide(a.id);
+    if ((a = chatAttr(e, 'data-kit-chat-send'))) return chatSend(a.id);
+    if ((a = chatAttr(e, 'data-kit-chat-fill'))) {
+      // 摘要卡的選項：文字放進輸入框；data-kit-chat-go="1" 時直接送出
+      var t = document.getElementById(a.id + '_text');
+      if (!t) return;
+      t.value = a.el.getAttribute('data-text') || '';
+      if (a.el.getAttribute('data-kit-chat-go') === '1') chatSend(a.id);
+      else t.focus();
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    var t = e.target;
+    if (!t || !t.getAttribute || !t.hasAttribute('data-kit-chat-text')) return;
+    if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+      e.preventDefault();
+      chatSend(t.getAttribute('data-kit-chat-text'));
+    }
+  });
+  function chatRestore() {
+    document.querySelectorAll('.kit-chat-panel[data-kit-chat]').forEach(function(p) {
+      var id = p.getAttribute('data-kit-chat');
+      chatWide(id, chatLoad('kitChat:' + id + ':wide') === '1');
+      chatToggle(id, chatLoad('kitChat:' + id + ':open') === '1', true);
+    });
+  }
+  function chatMessage(x) {
+    if (!x || !x.id) return;
+    if (x.clear) {
+      var t = document.getElementById(x.id + '_text');
+      if (t) t.value = '';
+    }
+    if (x.open !== undefined && x.open !== null) chatToggle(x.id, x.open, true);
+  }
+
+  // 13. 公式排版：MathJax 3（typesetPromise）或 2（Hub.Queue）都可以；沒載 MathJax 就不做
+  function typeset(el) {
+    if (!el || !el.querySelector || !el.querySelector('.kit-math')) return;
+    var mj = window.MathJax;
+    if (!mj) return;
+    if (mj.typesetPromise) mj.typesetPromise([el]).catch(function() {});
+    else if (mj.Hub && mj.Hub.Queue) mj.Hub.Queue(['Typeset', mj.Hub, el]);
+  }
+
+  if ($) {
+    // 新內容出來時：原本就在最下面附近，就跟著捲到最下面；使用者往上捲在讀，就不動
+    $(document).on('shiny:value', function(e) {
+      var el = e.target;
+      setTimeout(function() { typeset(el); }, 0);
+      var s = el && el.closest ? el.closest('.kit-chat-scroll') : null;
+      if (!s) return;
+      var nearEnd = s.scrollTop + s.clientHeight > s.scrollHeight - 300;
+      if (nearEnd) setTimeout(function() { s.scrollTop = s.scrollHeight; }, 50);
+    });
+    $(document).on('shiny:connected', chatRestore);
+  }
 
   if ($) {
     $(document).on('shiny:connected', register);

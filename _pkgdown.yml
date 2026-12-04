@@ -254,6 +254,18 @@ reference:
       - kit_keep_if_changed
       - kit_tick_ms
       - kit_file_cache
+  - title: 對話側欄（Chat）
+    desc: 和模型對話的側欄、一輪對話的各個區塊、摘要卡、用量條；接模型的部分由 app 自己寫。
+    contents:
+      - kit_chat_panel
+      - kit_chat_input
+      - kit_chat_clear
+      - kit_chat_open
+      - kit_chat_blocks
+      - kit_chat_summary
+      - kit_meter
+      - kit_safe_markdown
+      - kit_chat_demo
   - title: 頁面行為
     desc: 捲到結果、打開收合、離開前提醒。
     contents:

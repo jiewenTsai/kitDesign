@@ -393,6 +393,47 @@ tab <- kit_run_tab_server(
 list(state = tab$state)                                        # used by step tabs for the ✓
 ```
 
+## Chat panel (Chat)
+
+A side panel for talking to a model: `kit_chat_panel()` is the round button in a bottom corner and the panel, one per
+page (not on this page, or it would float over everything). The turns inside it are drawn with the blocks below; what
+is sent and what comes back is up to the app. Try the whole panel on your computer: `kitDesign::kit_chat_demo()`.
+
+::: {.kit-live}
+```{r}
+kit_chat_turn(
+  kit_chat_user("Run the gates", when = "12/05 10:02"),
+  kit_chat_tools(c("read plan.md", "ran Rscript gates.R")),
+  kit_chat_reply("Gate 2 **failed**: the straw man is too weak. Effect size 0.12, threshold 0.2."),
+  kit_chat_status("done", "41 s", "this turn US$0.12"),
+  kit_chat_alert("Refused", div(code("rm -rf out/"), kit_button("allow", "Allow once"))),
+  kit_chat_summary("wait", result = "Gate 2 failed", ask = "Which straw man?",
+                   options = c("Keep the old one", "Use the stronger one"),
+                   suggest = "The stronger one: reviewers will ask for it.",
+                   labels = c(done = "Done", pass = "Pass", fail = "Fail", wait = "Your call"))
+)
+kit_meter("Context 92k / 200k", 46)
+kit_meter("This week", 85, note = "resets 12/08 09:00")
+```
+:::
+
+In an app (ui and server):
+
+```r
+ui <- kit_page("...",
+  kit_chat_panel("chat", uiOutput("chat_log"), title = "Chat",
+                 meta = uiOutput("chat_meta"),
+                 input = kit_chat_input("chat", kit_button("chat_stop", "Stop"))))
+
+server <- function(input, output, session) {
+  observeEvent(input$chat_submit, {
+    send_to_model(input$chat_submit$text)   # the app's own
+    kit_chat_clear("chat")
+  })
+  output$chat_log <- renderUI(lapply(turns(), draw_turn))   # drawn with the blocks above
+}
+```
+
 ## Modules (stateful components)
 
 The four components below only work inside Shiny (which step is open, whether a button can be clicked, the ✓ on tabs),

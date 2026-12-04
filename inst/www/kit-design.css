@@ -286,3 +286,98 @@ table.dataTable.kit-dt.compact > tbody > tr > td.dataTables_empty { color: #5a5a
 .kit-diff-add { background: #e6f4ea; color: #12421f; }
 .kit-diff-del { background: #fdecea; color: #6b1212; }
 .kit-diff-gap { color: #6b6b6b; font-style: italic; }
+
+/* 對話側欄（kit_chat_panel()）：右下或左下的圓鈕打開；寬螢幕時頁面讓出位置，不蓋住內容。
+   一頁只放一個。開著時 body 有 .kit-chat-open（右邊的是 .kit-chat-open-right），加寬時 .kit-chat-wide。 */
+.kit-chat-fab {
+  position: fixed; bottom: 20px; z-index: 1040;
+  padding: 0.5rem 1.1rem; border: var(--nb-border); border-radius: 999px;
+  background: var(--nb-lime); color: var(--nb-ink); font-weight: 700;
+  box-shadow: var(--nb-shadow);
+}
+.kit-chat-fab.kit-chat-left { left: 20px; }
+.kit-chat-fab.kit-chat-right { right: 20px; }
+.kit-chat-fab:hover { background: var(--nb-bg-new); }
+.kit-chat-fab-state { font-weight: 400; }
+body.kit-chat-open .kit-chat-fab { display: none; }
+.kit-chat-panel {
+  position: fixed; top: 0; bottom: 0; width: 440px; max-width: 100vw; z-index: 1045;
+  display: none; flex-direction: column;
+  background: var(--nb-page); color: var(--nb-ink);
+  box-shadow: 4px 0 16px rgba(0, 0, 0, 0.18);
+}
+.kit-chat-panel.kit-chat-left { left: 0; border-right: var(--nb-border); }
+.kit-chat-panel.kit-chat-right { right: 0; border-left: var(--nb-border); box-shadow: -4px 0 16px rgba(0, 0, 0, 0.18); }
+.kit-chat-panel.kit-chat-is-open { display: flex; }
+.kit-chat-panel.kit-chat-is-wide { width: 680px; }
+@media (min-width: 1100px) {
+  body.kit-chat-open { padding-left: 440px; }
+  body.kit-chat-open.kit-chat-wide { padding-left: 680px; }
+  body.kit-chat-open.kit-chat-open-right { padding-left: 0; padding-right: 440px; }
+  body.kit-chat-open.kit-chat-open-right.kit-chat-wide { padding-left: 0; padding-right: 680px; }
+  .kit-chat-panel.kit-chat-left, .kit-chat-panel.kit-chat-right { box-shadow: none; }
+}
+.kit-chat-top { display: flex; align-items: center; gap: 0.4rem; padding: 0.6rem 0.9rem; border-bottom: var(--nb-border); background: var(--nb-card); }
+.kit-chat-top strong { white-space: nowrap; }
+.kit-chat-sub { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #5a5a5a; font-size: 0.88rem; }
+.kit-chat-iconbtn { border: 1.5px solid var(--nb-ink); padding: 0 0.5rem; line-height: 1.6; background: var(--nb-card); }
+.kit-chat-meta { padding: 0.4rem 0.9rem 0.5rem; border-bottom: 1.5px solid #d8d3c4; font-size: 0.8rem; color: #5a5a5a; }
+.kit-chat-meta b { color: var(--nb-ink); font-weight: 600; }
+.kit-chat-scroll { flex: 1; overflow-y: auto; padding: 0.7rem 0.9rem; }
+.kit-chat-input { padding: 0.6rem 0.9rem; border-top: var(--nb-border); background: var(--nb-card); }
+.kit-chat-text { resize: vertical; }
+.kit-chat-buttons { display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; margin-top: 0.5rem; }
+.kit-chat-buttons .kit-hint { margin: 0 0 0 auto; }
+
+/* 一輪對話：使用者的話（灰底框）、模型的回答、做了什麼（小等寬字）、說明線、狀態列 */
+.kit-chat-turn { margin-bottom: 1.1rem; }
+.kit-chat-user { background: var(--nb-card); border: 1.5px solid var(--nb-ink); border-radius: var(--nb-radius); padding: 0.55rem 0.8rem; }
+.kit-chat-user-text, .kit-md-plain { white-space: pre-wrap; overflow-wrap: anywhere; }
+.kit-chat-when { display: block; font-size: 0.75rem; color: #6b6b6b; margin-bottom: 2px; }
+.kit-chat-reply { padding: 0.5rem 2px 0; line-height: 1.7; overflow-wrap: anywhere; }
+.kit-chat-reply pre { background: var(--nb-card); border: 1px solid #d0d0d0; padding: 0.6rem; border-radius: 6px; white-space: pre-wrap; }
+.kit-chat-reply code { background: #efece2; padding: 0 0.2em; border-radius: 3px; }
+.kit-chat-reply pre code { background: transparent; padding: 0; }
+.kit-chat-reply a { color: var(--nb-green); text-decoration: underline; }
+.kit-md-table { max-width: 100%; overflow-x: auto; margin: 0.4rem 0; }
+.kit-md-table table { border-collapse: collapse; }
+.kit-md-table th, .kit-md-table td { border: 1px solid #c9c4b5; padding: 3px 8px; }
+.kit-md-table th { background: #efece2; }
+.kit-math-d { display: block; overflow-x: auto; margin: 0.4rem 0; }
+.kit-chat-tools { font-family: var(--bs-font-monospace); font-size: 0.78rem; color: #6b6b6b; margin: 0.4rem 0 0 2px; overflow-wrap: anywhere; }
+.kit-chat-note { font-size: 0.82rem; color: #5a5a5a; border-left: 3px solid var(--nb-sky); padding: 2px 8px; margin: 0.4rem 0; }
+.kit-chat-wait { color: var(--nb-green); font-size: 0.9rem; margin-top: 0.5rem; }
+.kit-chat-status { margin-top: 0.6rem; font-size: 0.85rem; color: #5a5a5a; }
+.kit-chat-st-error { color: #a32020; font-weight: 600; }
+.kit-chat-alert { border-left: 4px solid var(--nb-yellow); background: #fffbe6; padding: 0.5rem 0.75rem; border-radius: 6px; margin-top: 0.5rem; font-size: 0.9rem; }
+.kit-chat-alert-info { border-left-color: var(--nb-sky); background: #eef8ff; }
+.kit-chat-alert-title { display: block; }
+.kit-chat-alert > div { margin-top: 0.35rem; display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+.kit-chat-alert code { word-break: break-all; }
+
+/* 一輪結束的摘要卡（kit_chat_summary()）：狀態標籤、結果、要問的、選項按鈕、建議。等你決定的最醒目 */
+.kit-chat-summary { margin-top: 0.6rem; padding: 0.6rem 0.85rem; border: var(--nb-border); border-radius: var(--nb-radius); background: var(--nb-card); }
+.kit-chat-summary-pass { border-color: var(--nb-green); }
+.kit-chat-summary-fail { border-color: #c0392b; }
+.kit-chat-summary-wait { box-shadow: var(--nb-shadow); background: #fffbe6; }
+.kit-chat-summary-head { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; }
+.kit-chat-chip { font-size: 0.75rem; font-weight: 700; padding: 0 0.55rem; border-radius: 999px; border: 1.5px solid var(--nb-ink); background: #efece2; }
+.kit-chat-summary-pass .kit-chat-chip { background: var(--nb-mint); }
+.kit-chat-summary-fail .kit-chat-chip { background: var(--nb-salmon); }
+.kit-chat-summary-wait .kit-chat-chip { background: var(--nb-yellow); }
+.kit-chat-summary-result { font-weight: 600; }
+.kit-chat-summary-ask { margin-top: 0.4rem; font-weight: 700; }
+.kit-chat-summary-options { display: flex; flex-direction: column; gap: 0.35rem; margin-top: 0.4rem; align-items: flex-start; }
+.kit-chat-option { text-align: left; white-space: normal; border: 1.5px solid var(--nb-ink); background: var(--nb-card); }
+.kit-chat-option:hover { background: var(--nb-bg-new); }
+.kit-chat-option-old { color: #5a5a5a; }
+.kit-chat-summary-suggest { margin-top: 0.5rem; font-size: 0.9rem; }
+
+/* 用量條（kit_meter()）：一半以下綠、50% 起黃、80% 起紅 */
+.kit-meter { display: flex; align-items: center; gap: 0.5rem; margin-top: 0.25rem; }
+.kit-meter .kit-hint { margin: 0; white-space: nowrap; }
+.kit-meter-bar { flex: 1; min-width: 4rem; height: 6px; background: #e3ded2; border-radius: 3px; overflow: hidden; }
+.kit-meter-bar > span { display: block; height: 100%; background: var(--nb-green); }
+.kit-meter-bar.kit-meter-mid > span { background: #d4a000; }
+.kit-meter-bar.kit-meter-high > span { background: #c0392b; }
+.kit-meter-pct { font-variant-numeric: tabular-nums; }

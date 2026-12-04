@@ -82,8 +82,9 @@ kit_display_df <- function(df, n = NULL) {
   out <- lapply(df, function(x) {
     labels <- attr(x, "labels", exact = TRUE)
     labelled <- inherits(x, "haven_labelled")
-    if (labelled) x <- as.vector(unclass(x))
-    x <- x[rows]
+    # .subset() takes the rows without copying the whole column first (a big
+    # labelled column used to be copied in full just to show 10 rows)
+    x <- if (labelled) as.vector(.subset(x, rows)) else x[rows]
     if (length(labels) > 0 && labelled) {
       v <- x
       hit <- match(v, unname(labels))

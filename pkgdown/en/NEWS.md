@@ -35,6 +35,8 @@ patch: performance. Pages open without waiting for Google Fonts, charts and tabl
   take 0.01 s instead of about 1.7 s, with the same output.
 * Variable names when saving to .sav (`_2`, `_3` for same-named columns): looked up in a table; 3,000
   same-named columns take 0.02 s instead of about 4 minutes, with the same names.
+* `kit_preview_table()` (and `kit_static_table()`): a large labelled column is cut to the rows shown before it is converted,
+  not copied in full; previewing a 90,000-row × 600-item file uses about 350 MB less memory.
 
 # kitDesign 0.10.0 (2026-12-05)
 

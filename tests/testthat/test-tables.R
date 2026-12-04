@@ -68,3 +68,16 @@ test_that("kit_static_table() escapes text and copes with no rows or one column"
   expect_match(none, "<th>a</th>", fixed = TRUE)
   expect_false(grepl("<td>", none, fixed = TRUE))
 })
+
+test_that("kit_display_df() takes the rows of a labelled column without copying all of it", {
+  x <- structure(c(1, 2, NA, 1), labels = c(a = 1, b = 2), class = c("haven_labelled", "vctrs_vctr", "double"))
+  out <- kit_display_df(data.frame(x = I(x))[, 1, drop = FALSE], 2)
+  expect_equal(out$x, c("[1] a", "[2] b"))
+  big <- structure(rep(1, 3e6), labels = c(a = 1), class = c("haven_labelled", "vctrs_vctr", "double"))
+  df <- data.frame(id = seq_len(3e6))
+  df$v <- big
+  peak <- function(g) sum(g[, ncol(g)])
+  before <- peak(gc(reset = TRUE))
+  kit_display_df(df, 10)
+  expect_lt(peak(gc()) - before, 16)  # MB; one full copy of the column is 24
+})

@@ -33,7 +33,7 @@ minor: server helpers that keep an app quiet when idle, plus a line diff and a n
 
 * The package development guide has a new section, "Stay quiet when nothing happens": when to use these helpers and how to check an app's CPU while idle.
 
-# kitDesign 0.8.0
+# kitDesign 0.8.0 (2026-11-04)
 
 * The KIT validation standard: `inst/validation/criteria.md` (bounded checks by output and error
   type, a fixed quantity per layer, acceptance criteria before generation, a regression test for

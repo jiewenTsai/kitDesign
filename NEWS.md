@@ -28,7 +28,7 @@ minor：讓 app 閒著時不忙的伺服器小工具，加上逐行差異與有�
 ## 文件
 
 * 套件開發須知新的一節「沒事的時候不要忙」：上面這些小工具什麼時候用，以及怎麼檢查 app 閒著時的 CPU。
-# kitDesign 0.8.0
+# kitDesign 0.8.0 (2026-11-04)
 
 * The KIT validation standard: `inst/validation/criteria.md` (bounded checks by output and error
   type, a fixed quantity per layer, acceptance criteria before generation, a regression test for

@@ -29,7 +29,7 @@ kit_plotly_fonts(p)
 pandoc 打包時不把 字型檔塞進
 HTML（中文字型切成上百個檔，塞進去檔案會很大）。
 [`kit_plotly_style()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_plotly_style.md)
-預設（`fonts = TRUE`）已經呼叫它；同一張圖附兩次和附一次一樣。
+在執行中的 Shiny app 外會呼叫它（`fonts`）；同一張圖附兩次和附一次一樣。
 
 ## See also
 

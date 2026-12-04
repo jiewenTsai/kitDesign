@@ -8,6 +8,8 @@ Once per app: theme, styles, header, versions.
   : A KIT page: theme, styles, and header set up in one call
 - [`kit_theme()`](https://jiewentsai.github.io/kitDesign/reference/kit_theme.md)
   : KIT's bslib theme
+- [`kit_fonts()`](https://jiewentsai.github.io/kitDesign/reference/kit_fonts.md)
+  : The app's typefaces
 - [`use_kit()`](https://jiewentsai.github.io/kitDesign/reference/use_kit.md)
   : KIT styles and browser-side scripts (an htmltools dependency)
 - [`kit_header()`](https://jiewentsai.github.io/kitDesign/reference/kit_header.md)

@@ -35,15 +35,7 @@ kit_static_table(data.frame(世代 = c("M03", "M36"), 人數 = c(3389, 1250)))
 #>       <th>人數</th>
 #>     </tr>
 #>   </thead>
-#>   <tbody>
-#>     <tr>
-#>       <td>M03</td>
-#>       <td>3,389</td>
-#>     </tr>
-#>     <tr>
-#>       <td>M36</td>
-#>       <td>1,250</td>
-#>     </tr>
-#>   </tbody>
+#>   <tbody><tr><td>M03</td><td>3,389</td></tr>
+#> <tr><td>M36</td><td>1,250</td></tr></tbody>
 #> </table>
 ```

@@ -5,7 +5,7 @@ so this is mainly for single HTML files saved with htmlwidgets::saveWidget(): th
 in the app's typeface; without a network connection they fall back to the system sans-serif."><meta property="og:description" content="Attaches an htmlDependency to a plotly chart that loads the rounded typeface Chiron GoRound TC
 from Google Fonts (weights 400 and 700). Shiny pages already have this typeface (kit_theme()),
 so this is mainly for single HTML files saved with htmlwidgets::saveWidget(): they also open
-in the app's typeface; without a network connection they fall back to the system sans-serif."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"></head><body>
+in the app's typeface; without a network connection they fall back to the system sans-serif."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@ in the app's typeface; without a network connection they fall back to the system
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -83,7 +83,7 @@ in the app's typeface; without a network connection they fall back to the system
     <p>The <code>&lt;link&gt;</code> carries <code>data-external="1"</code>: when <code>saveWidget(selfcontained = TRUE)</code> bundles the
 file with pandoc, the font files are not embedded in the HTML (a Chinese typeface is split into
 hundreds of files, so embedding them would make the file very large).
-<code><a href="kit_plotly_style.html">kit_plotly_style()</a></code> already calls it by default (<code>fonts = TRUE</code>); attaching it twice to the
+<code><a href="kit_plotly_style.html">kit_plotly_style()</a></code> calls it outside a running Shiny app (<code>fonts</code>); attaching it twice to the
 same chart is the same as attaching it once.</p>
     </div>
     <div class="section level2">

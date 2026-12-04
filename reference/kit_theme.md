@@ -2,10 +2,10 @@
 
 Based on Bootswatch Brite (available from bslib 0.11.0), with KIT's
 colors; all text uses the rounded typeface Chiron GoRound TC, code uses
-JetBrains Mono. Both typefaces are downloaded by the browser from Google
-Fonts on demand (`local = FALSE`): CJK typefaces are split into hundreds
-of unicode-range pieces, so the server does not fetch every font file at
-startup.
+JetBrains Mono. The font files come with the theme
+([`kit_fonts()`](https://jiewentsai.github.io/kitDesign/reference/kit_fonts.md)):
+served by the app from a cache on this computer, so pages do not wait
+for Google Fonts.
 
 ## Usage
 
@@ -57,6 +57,7 @@ does not change.
 
 ``` r
 theme <- kit_theme()
+#> kitDesign: downloading the app fonts once (124 files) to /home/runner/.cache/R/kitDesign/fonts/chiron-400-500-700-jbmono-400-700-v1
 bslib::theme_bootswatch(theme)
 #> [1] "brite"
 ```

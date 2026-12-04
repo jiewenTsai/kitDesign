@@ -5,7 +5,7 @@ htmlwidgets::saveWidget() 存成的單一 HTML 檔用：打開時也是 app 的�
 系統的 sans-serif。"><meta property="og:description" content="在 plotly 圖上附一個 htmlDependency：向 Google Fonts 拿圓體 Chiron GoRound TC
 （字重 400、700）。Shiny 的頁面已經有這個字型（kit_theme()），所以這主要是給
 htmlwidgets::saveWidget() 存成的單一 HTML 檔用：打開時也是 app 的字型；沒有網路時退回
-系統的 sans-serif。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"></head><body>
+系統的 sans-serif。"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
 
 
@@ -13,7 +13,7 @@ htmlwidgets::saveWidget() 存成的單一 HTML 檔用：打開時也是 app 的�
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -82,7 +82,7 @@ htmlwidgets::saveWidget() 存成的單一 HTML 檔用：打開時也是 app 的�
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p><code>&lt;link&gt;</code> 帶 <code>data-external="1"</code>：<code>saveWidget(selfcontained = TRUE)</code> 用 pandoc 打包時不把
 字型檔塞進 HTML（中文字型切成上百個檔，塞進去檔案會很大）。
-<code><a href="kit_plotly_style.html">kit_plotly_style()</a></code> 預設（<code>fonts = TRUE</code>）已經呼叫它；同一張圖附兩次和附一次一樣。</p>
+<code><a href="kit_plotly_style.html">kit_plotly_style()</a></code> 在執行中的 Shiny app 外會呼叫它（<code>fonts</code>）；同一張圖附兩次和附一次一樣。</p>
     </div>
     <div class="section level2">
     <h2 id="see-also">See also<a class="anchor" aria-label="anchor" href="#see-also"></a></h2>

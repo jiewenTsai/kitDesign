@@ -33,8 +33,8 @@ font files are not embedded in the HTML (a Chinese typeface is split
 into hundreds of files, so embedding them would make the file very
 large).
 [`kit_plotly_style()`](https://jiewentsai.github.io/kitDesign/reference/kit_plotly_style.md)
-already calls it by default (`fonts = TRUE`); attaching it twice to the
-same chart is the same as attaching it once.
+calls it outside a running Shiny app (`fonts`); attaching it twice to
+the same chart is the same as attaching it once.
 
 ## See also
 

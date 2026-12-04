@@ -36,17 +36,9 @@ kit_table_scroll(kit_static_table(data.frame(id = 1:3)))
 #>         <th>id</th>
 #>       </tr>
 #>     </thead>
-#>     <tbody>
-#>       <tr>
-#>         <td>1</td>
-#>       </tr>
-#>       <tr>
-#>         <td>2</td>
-#>       </tr>
-#>       <tr>
-#>         <td>3</td>
-#>       </tr>
-#>     </tbody>
+#>     <tbody><tr><td>1</td></tr>
+#> <tr><td>2</td></tr>
+#> <tr><td>3</td></tr></tbody>
 #>   </table>
 #> </div>
 ```

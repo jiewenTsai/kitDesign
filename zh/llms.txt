@@ -285,6 +285,8 @@ MIT © KIT
   : KIT 的頁面：主題、樣式、頁首，一次設定好
 - [`kit_theme()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_theme.md)
   : KIT 的 bslib 主題
+- [`kit_fonts()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_fonts.md)
+  : app 的字型
 - [`use_kit()`](https://jiewentsai.github.io/kitDesign/zh/reference/use_kit.md)
   : KIT 的樣式與瀏覽器端小程式（htmltools 的 dependency）
 - [`kit_header()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_header.md)

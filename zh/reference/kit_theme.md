@@ -2,8 +2,8 @@
 
 以 Bootswatch Brite 為底（bslib 0.11.0 起才有），換成 KIT
 的顏色；全文用圓體 Chiron GoRound TC，程式碼用 JetBrains
-Mono。兩種字型都由瀏覽器向 Google Fonts 按需下載（`local = FALSE`）：CJK
-字型切成上百個 unicode-range 片段， 避免伺服器啟動時抓下全部字檔。
+Mono。字型檔跟著主題一起來（[`kit_fonts()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_fonts.md)）：
+app 從這台電腦的快取送出，頁面不用等 Google Fonts。
 
 ## Usage
 

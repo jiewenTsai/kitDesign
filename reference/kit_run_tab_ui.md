@@ -193,7 +193,12 @@ kit_run_tab_server(
 
 - `run(...)`: runs once, just like pressing the primary button (`...`
   goes to `run()`; for example "仍要執行", "Run anyway", in a
-  confirmation dialog).
+  confirmation dialog);
+
+- `memo`: a
+  [`kit_memo()`](https://jiewentsai.github.io/kitDesign/reference/kit_memo.md)
+  for the slow parts of this result, cleared when a run starts and when
+  the result goes out of date.
 
 ## Details
 
@@ -217,6 +222,16 @@ kit_run_tab_server(
 
 - Key results, the first cell of the details row, and "How to do it in
   R": rendered only when there is a result.
+
+Compute once: `run()` runs only when the primary button is pressed.
+Everything else on the page (key results, details, downloads, other
+tabs) reads the returned `result()` and must not call the slow functions
+again. kitsUI used to score everyone a second time when the results page
+opened, which took 20 minutes on a large file. Slow parts that only some
+users open go in a
+[`kit_lazy_detail()`](https://jiewentsai.github.io/kitDesign/reference/kit_lazy_detail.md),
+computed through the returned `memo`, so they are computed when opened
+and kept until the next run.
 
 Fixed output ids (without namespace): `settings_line`, `ready`, `run`
 (the button), `status`, `result`, `downloads`, `result_details`, `code`,

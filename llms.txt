@@ -449,6 +449,8 @@ under the tab bar.
 
 - [`kit_download_button()`](https://jiewentsai.github.io/kitDesign/reference/kit_download_button.md)
   : Download button
+- [`kit_download_writer()`](https://jiewentsai.github.io/kitDesign/reference/kit_download_writer.md)
+  : Write a download from a reactive, read on click
 - [`kit_test_download()`](https://jiewentsai.github.io/kitDesign/reference/kit_test_download.md)
   : Press a download button in tests
 
@@ -527,6 +529,8 @@ browser.
   : Details row
 - [`kit_detail()`](https://jiewentsai.github.io/kitDesign/reference/kit_detail.md)
   : One detail: collapsed by default, a one-line small-print title
+- [`kit_lazy_detail()`](https://jiewentsai.github.io/kitDesign/reference/kit_lazy_detail.md)
+  : A detail that computes its content only when opened
 - [`kit_advanced()`](https://jiewentsai.github.io/kitDesign/reference/kit_advanced.md)
   : Advanced settings: collapsed by default
 - [`kit_settings_line()`](https://jiewentsai.github.io/kitDesign/reference/kit_settings_line.md)
@@ -684,6 +688,28 @@ files read only when they change.
   : Wait longer while the browser tab is hidden
 - [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/reference/kit_file_cache.md)
   : Read a file again only when it changes
+
+## Compute once
+
+The result is computed only by the run button; slow parts are computed
+when opened and kept; count calls in tests.
+
+- [`kit_memo()`](https://jiewentsai.github.io/kitDesign/reference/kit_memo.md)
+  : Keep computed values for one run
+- [`kit_count_calls()`](https://jiewentsai.github.io/kitDesign/reference/kit_count_calls.md)
+  : Count how often a function is called (for tests)
+
+## Developer tools
+
+Seconds and peak memory per step, before and after; update only some
+packages in the cloud manifest.
+
+- [`kit_bench()`](https://jiewentsai.github.io/kitDesign/reference/kit_bench.md)
+  : Time the steps of a run, with peak memory
+- [`kit_bench_compare()`](https://jiewentsai.github.io/kitDesign/reference/kit_bench_compare.md)
+  : Compare two timings of the same steps
+- [`kit_manifest_update()`](https://jiewentsai.github.io/kitDesign/reference/kit_manifest_update.md)
+  : Update some packages in manifest.json
 
 ## Chat panel
 

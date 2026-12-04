@@ -196,10 +196,10 @@ KIT 的 R
 
 - `manifest.json` 記錄雲端要裝哪些套件、哪個版本。**升 kitDesign
   後一定要更新**，不然雲端會裝到舊版，app 一打開就壞。
-- **不要整個重新產生**：`rsconnect::writeManifest()` 會把所有 CRAN
-  套件一起升到最新（曾經一次升了 17 個，包括出過問題的 readr）。
-  只換要換的那一項（例如 kitDesign）和改過的檔案的檢查碼，並看 diff
-  確認。
+- **不要整個重新產生**：[`rsconnect::writeManifest()`](https://rstudio.github.io/rsconnect/reference/writeManifest.html)
+  會把所有 CRAN 套件一起升到最新（曾經一次升了 17 個，包括出過問題的
+  readr）。 只換要換的那一項（例如 kitDesign）和改過的檔案的檢查碼，並看
+  diff 確認。
 - **一個雲端 app 撐不住整場工作坊。** 壓力測試（2026-10-31）：kitsUI 在
   Free（4 GB、1 CPU）20 人就到 2.6–2.8 GB、 50 人當掉；Basic（8 GB、2
   CPU）100 人撐得住，但最慢的人要等 30 分鐘以上。R 是單執行緒，加 CPU

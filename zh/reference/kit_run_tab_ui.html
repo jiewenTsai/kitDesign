@@ -9,7 +9,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -198,7 +198,8 @@ server（<code>kit_run_tab_server()</code>）：傳回程式碼的函式（<code
 <p><code>kit_run_tab_server()</code>：list，</p><ul><li><p><code>result</code>：<code>reactiveVal</code>，這一次的結果（還沒有、或過期了是 <code>NULL</code>）；</p></li>
 <li><p><code>status</code>：<code>reactiveVal</code>，狀態框的 <code><a href="kit_status.html">kit_status()</a></code>；</p></li>
 <li><p><code>state</code>：reactive，狀態框的狀態（步驟分頁打 ✓ 用，<code><a href="kit_tab_states.html">kit_tab_states()</a></code>）；</p></li>
-<li><p><code>run(...)</code>：照按主要按鈕一樣執行一次（<code>...</code> 給 <code>run()</code>，例如確認視窗的「仍要執行」）。</p></li>
+<li><p><code>run(...)</code>：照按主要按鈕一樣執行一次（<code>...</code> 給 <code>run()</code>，例如確認視窗的「仍要執行」）；</p></li>
+<li><p><code>memo</code>：這個結果的慢部分用的 <code><a href="kit_memo.html">kit_memo()</a></code>，開始執行與結果過期時清掉。</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -209,7 +210,10 @@ server（<code>kit_run_tab_server()</code>）：傳回程式碼的函式（<code
 出錯時 <code>error(e)</code> 是狀態 → 狀態框、通知（<code><a href="kit_notify.html">kit_notify()</a></code>）、捲到狀態框（<code><a href="kit_scroll_to.html">kit_scroll_to()</a></code>）。</p></li>
 <li><p>改了設定或資料（<code>stale_on()</code> 變了）而且有結果時：結果清掉，狀態是【要重新執行】。</p></li>
 <li><p>結果的重點、細節列的第一格、用 R 怎麼做：有結果時才畫。</p></li>
-</ul><p>固定的 output id（不加 namespace）：<code>settings_line</code>、<code>ready</code>、<code>run</code>（按鈕）、<code>status</code>、
+</ul><p>只算一次：<code>run()</code> 只在按主要按鈕時執行。頁面上其他的部分（結果的重點、細節、下載、其他分頁）讀回傳的
+<code>result()</code>，不要再呼叫慢的函式。kitsUI 以前打開結果頁時會把每個人再計分一次，大檔要 20 分鐘。
+只有部分使用者會打開的慢部分放進 <code><a href="kit_lazy_detail.html">kit_lazy_detail()</a></code>，透過回傳的 <code>memo</code> 計算：打開才算，留到下一次執行。</p>
+<p>固定的 output id（不加 namespace）：<code>settings_line</code>、<code>ready</code>、<code>run</code>（按鈕）、<code>status</code>、
 <code>result</code>、<code>downloads</code>、<code>result_details</code>、<code>code</code>、<code>next_step</code>。</p>
     </div>
     <div class="section level2">

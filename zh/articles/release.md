@@ -55,7 +55,8 @@ app、統計計算）見[套件開發須知](https://jiewentsai.github.io/kitDes
 2.  安裝那一版：`remotes::install_github("jiewenTsai/kitDesign@vX.Y.Z")`。
 3.  跑 app 的測試；major 升級時照 NEWS.md 的「看得到的改變」與
     `遷移對照.md` 改程式，截圖對照。
-4.  重新產生 `manifest.json`（`rsconnect::writeManifest()`），部署。
+4.  重新產生
+    `manifest.json`（[`rsconnect::writeManifest()`](https://rstudio.github.io/rsconnect/reference/writeManifest.html)），部署。
 5.  app 自己也加版本（通常是 patch；畫面變了就是 minor），NEWS.md
     寫「改用 kitDesign X.Y.Z」。
 

@@ -173,7 +173,10 @@ kit_run_tab_server(
   用，[`kit_tab_states()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_tab_states.md)）；
 
 - `run(...)`：照按主要按鈕一樣執行一次（`...` 給
-  `run()`，例如確認視窗的「仍要執行」）。
+  `run()`，例如確認視窗的「仍要執行」）；
+
+- `memo`：這個結果的慢部分用的
+  [`kit_memo()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_memo.md)，開始執行與結果過期時清掉。
 
 ## Details
 
@@ -190,6 +193,14 @@ kit_run_tab_server(
   變了）而且有結果時：結果清掉，狀態是【要重新執行】。
 
 - 結果的重點、細節列的第一格、用 R 怎麼做：有結果時才畫。
+
+只算一次：`run()`
+只在按主要按鈕時執行。頁面上其他的部分（結果的重點、細節、下載、其他分頁）讀回傳的
+`result()`，不要再呼叫慢的函式。kitsUI
+以前打開結果頁時會把每個人再計分一次，大檔要 20 分鐘。
+只有部分使用者會打開的慢部分放進
+[`kit_lazy_detail()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_lazy_detail.md)，透過回傳的
+`memo` 計算：打開才算，留到下一次執行。
 
 固定的 output id（不加
 namespace）：`settings_line`、`ready`、`run`（按鈕）、`status`、

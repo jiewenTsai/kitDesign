@@ -11,7 +11,7 @@ called inside the tab's moduleServer() and handles the status flow:"><link rel="
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -219,7 +219,9 @@ out of date);</p></li>
 <li><p><code>state</code>: a reactive, the status box's state (used for the ✓ on step tabs,
 <code><a href="kit_tab_states.html">kit_tab_states()</a></code>);</p></li>
 <li><p><code>run(...)</code>: runs once, just like pressing the primary button (<code>...</code> goes to <code>run()</code>; for
-example "仍要執行", "Run anyway", in a confirmation dialog).</p></li>
+example "仍要執行", "Run anyway", in a confirmation dialog);</p></li>
+<li><p><code>memo</code>: a <code><a href="kit_memo.html">kit_memo()</a></code> for the slow parts of this result, cleared when a run starts and
+when the result goes out of date.</p></li>
 </ul></div>
     <div class="section level2">
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
@@ -234,7 +236,13 @@ box, notification (<code><a href="kit_notify.html">kit_notify()</a></code>), scr
 cleared and the status is 【要重新執行】 ("Run again").</p></li>
 <li><p>Key results, the first cell of the details row, and "How to do it in R": rendered only when
 there is a result.</p></li>
-</ul><p>Fixed output ids (without namespace): <code>settings_line</code>, <code>ready</code>, <code>run</code> (the button), <code>status</code>,
+</ul><p>Compute once: <code>run()</code> runs only when the primary button is pressed. Everything else on the page
+(key results, details, downloads, other tabs) reads the returned <code>result()</code> and must not call
+the slow functions again. kitsUI used to score everyone a second time when the results page
+opened, which took 20 minutes on a large file. Slow parts that only some users open go in a
+<code><a href="kit_lazy_detail.html">kit_lazy_detail()</a></code>, computed through the returned <code>memo</code>, so they are computed when opened
+and kept until the next run.</p>
+<p>Fixed output ids (without namespace): <code>settings_line</code>, <code>ready</code>, <code>run</code> (the button), <code>status</code>,
 <code>result</code>, <code>downloads</code>, <code>result_details</code>, <code>code</code>, <code>next_step</code>.</p>
     </div>
     <div class="section level2">

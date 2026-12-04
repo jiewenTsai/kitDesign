@@ -64,8 +64,9 @@ guide](https://jiewentsai.github.io/kitDesign/articles/package-guide.md).
     “看得到的改變” (visible changes) in NEWS.md and
     [`migration.md`](https://github.com/jiewenTsai/kitDesign/blob/main/brand/en/migration.md),
     and compare screenshots.
-4.  Regenerate `manifest.json` (`rsconnect::writeManifest()`) and
-    deploy.
+4.  Regenerate `manifest.json`
+    ([`rsconnect::writeManifest()`](https://rstudio.github.io/rsconnect/reference/writeManifest.html))
+    and deploy.
 5.  Bump the app’s own version too (usually patch; minor if the screen
     changed), and write “改用 kitDesign X.Y.Z” (“Now uses kitDesign
     X.Y.Z”) in NEWS.md.

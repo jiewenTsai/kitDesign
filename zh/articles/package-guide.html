@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -435,7 +435,7 @@ CSS 或主題。 缺什麼元件，加進 kitDesign，兩個 app 一起用。</l
 記錄雲端要裝哪些套件、哪個版本。<strong>升 kitDesign
 後一定要更新</strong>，不然雲端會裝到舊版，app 一打開就壞。</li>
 <li>
-<strong>不要整個重新產生</strong>：<code>rsconnect::writeManifest()</code>
+<strong>不要整個重新產生</strong>：<code><a href="https://rstudio.github.io/rsconnect/reference/writeManifest.html" class="external-link">rsconnect::writeManifest()</a></code>
 會把所有 CRAN 套件一起升到最新（曾經一次升了 17 個，包括出過問題的
 readr）。 只換要換的那一項（例如 kitDesign）和改過的檔案的檢查碼，並看
 diff 確認。</li>

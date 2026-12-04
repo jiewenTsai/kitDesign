@@ -230,7 +230,8 @@ file.
   installs. **Always update it after upgrading kitDesign**; otherwise
   the cloud installs the old version and the app breaks as soon as it
   opens.
-- **Don’t regenerate the whole file**: `rsconnect::writeManifest()`
+- **Don’t regenerate the whole file**:
+  [`rsconnect::writeManifest()`](https://rstudio.github.io/rsconnect/reference/writeManifest.html)
   upgrades every CRAN package to the latest version at once (once it
   upgraded 17 at a time, including readr, which had problems). Change
   only the entry you need (e.g. kitDesign) and the checksums of changed

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,27 @@
       <small>Source: <a href="https://github.com/jiewenTsai/kitDesign/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.0" id="kitdesign-0110-2026-12-05">kitDesign 0.11.0 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-0110-2026-12-05"></a></h2>
+<p>minor：kitsUI 與 kitJoin 變快、變省記憶體的做法放進來。舊的 app 不用改；新寫法見各函式說明。</p>
+<div class="section level3">
+<h3 id="下載不留資料-0-11-0">下載不留資料<a class="anchor" aria-label="anchor" href="#%E4%B8%8B%E8%BC%89%E4%B8%8D%E7%95%99%E8%B3%87%E6%96%99-0-11-0"></a></h3>
+<ul><li>新的 <code>kit_download_writer(data, writer)</code>：做出 <code><a href="../reference/kit_download_button.html">kit_download_button()</a></code> 的 <code>content</code>，按下載時才用 <code>isolate(data())</code> 讀資料。 按鈕只留著 reactive 和寫檔函式，不留資料。在 <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> 裡直接寫的 <code>content</code> 如果用到旁邊的大表，session 會一直留著那張表 （kitJoin 因此多留了約 800 MB）。<code><a href="../reference/kit_download_button.html">kit_download_button()</a></code> 的說明與範例改用這個寫法。</li>
+</ul></div>
+<div class="section level3">
+<h3 id="只算一次-0-11-0">只算一次<a class="anchor" aria-label="anchor" href="#%E5%8F%AA%E7%AE%97%E4%B8%80%E6%AC%A1-0-11-0"></a></h3>
+<ul><li>新的 <code><a href="../reference/kit_memo.html">kit_memo()</a></code>：一次執行的快取。同一個鍵（波次、題目、設定）只算一次，鍵的每一段前面寫上長度，名字裡有什麼字都不會混； 可設 <code>max_mb</code>，超過時從最舊的丟。kitsUI 排除一題後改回全部題目，從約 4 分鐘變成 1 秒。</li>
+<li>新的 <code><a href="../reference/kit_lazy_detail.html">kit_lazy_detail()</a></code>：打開才計算的細節。收起來的內容 Shiny 不算，所以裡面 output 的 <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> 等使用者打開才執行； 回來之前顯示「計算中…」。kitsUI 排除一題後的結果從約 17 分鐘變成 5 秒，慢的部分打開才算。</li>
+<li>
+<code><a href="../reference/kit_run_tab_ui.html">kit_run_tab_server()</a></code> 多回傳 <code>memo</code>（<code><a href="../reference/kit_memo.html">kit_memo()</a></code>），開始執行與結果過期時清掉；說明加上「只算一次」：結果只在按主要按鈕時算， 其他地方讀 <code>result()</code>（kitsUI 以前打開結果頁會再計分一次）。</li>
+<li>新的 <code><a href="../reference/kit_count_calls.html">kit_count_calls()</a></code>：包住一個函式數它被呼叫幾次，測試裡檢查慢的步驟沒有多跑。</li>
+</ul></div>
+<div class="section level3">
+<h3 id="開發者工具-0-11-0">開發者工具<a class="anchor" aria-label="anchor" href="#%E9%96%8B%E7%99%BC%E8%80%85%E5%B7%A5%E5%85%B7-0-11-0"></a></h3>
+<ul><li>新的 <code><a href="../reference/kit_bench.html">kit_bench()</a></code>、<code><a href="../reference/kit_bench_compare.html">kit_bench_compare()</a></code>：每一步的秒數與尖峰記憶體（R 的記憶體），改程式前後並排比。</li>
+<li>新的 <code>kit_manifest_update(packages)</code>：雲端版的 <code>manifest.json</code> 只換指定的套件（和新需要的套件）與檔案檢查碼，其他套件留在原本的版本； 整份重做會把二十幾個套件換成這台電腦的版本（kitsUI 會讓 shiny 從 1.14 退回 1.13）。session 不是 UTF-8 時暫時設成 UTF-8； 從本機資料夾裝的套件可以改用 <code>lib</code> 指定的套件庫；失敗時 manifest 不動。在 kitsUI 上做出的檔和手動改的一個位元都不差。 rsconnect、jsonlite 加入 Suggests。</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.1" id="kitdesign-0101-2026-12-05">kitDesign 0.10.1 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-0101-2026-12-05"></a></h2>
 <p>patch：效能。頁面打開不用等 Google 字型，圖和表少重排，輸出少重畫；樣子不變，app 不用改。</p>

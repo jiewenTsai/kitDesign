@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,27 @@
       <small>Source: <a href="https://github.com/jiewenTsai/kitDesign/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.0" id="kitdesign-0110-2026-12-05">kitDesign 0.11.0 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-0110-2026-12-05"></a></h2>
+<p>minor: what made kitsUI and kitJoin faster and lighter on memory, for every app. Existing apps need no changes; the new ways are in each function’s help.</p>
+<div class="section level3">
+<h3 id="downloads-that-keep-no-data-0-11-0">Downloads that keep no data<a class="anchor" aria-label="anchor" href="#downloads-that-keep-no-data-0-11-0"></a></h3>
+<ul><li>New <code>kit_download_writer(data, writer)</code>: makes the <code>content</code> of <code><a href="../reference/kit_download_button.html">kit_download_button()</a></code> and reads the data with <code>isolate(data())</code> on click. The button keeps only the reactive and the writer, not the data. A <code>content</code> written inside <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> next to a large table keeps that table for as long as the session lives (in kitJoin, about 800 MB). The help and example of <code><a href="../reference/kit_download_button.html">kit_download_button()</a></code> now use it.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="compute-once-0-11-0">Compute once<a class="anchor" aria-label="anchor" href="#compute-once-0-11-0"></a></h3>
+<ul><li>New <code><a href="../reference/kit_memo.html">kit_memo()</a></code>: a cache for one run. A key (wave, items, settings) is computed once; each part of the key is written with its length, so names cannot run into each other; with <code>max_mb</code> the oldest values are dropped. In kitsUI, going back to all items after excluding one took about 4 minutes and now takes 1 second.</li>
+<li>New <code><a href="../reference/kit_lazy_detail.html">kit_lazy_detail()</a></code>: a detail computed only when opened. Shiny does not compute what is not shown, so the <code><a href="https://rdrr.io/pkg/shiny/man/renderUI.html" class="external-link">renderUI()</a></code> of its output runs when the user opens it; until then it shows “Computing…”. In kitsUI the results after excluding one item went from about 17 minutes to 5 seconds, with the slow part computed when opened.</li>
+<li>
+<code><a href="../reference/kit_run_tab_ui.html">kit_run_tab_server()</a></code> also returns <code>memo</code> (a <code><a href="../reference/kit_memo.html">kit_memo()</a></code>), cleared when a run starts and when the result goes out of date; its help has a “Compute once” note: the result is computed only by the primary button and the rest of the page reads <code>result()</code> (kitsUI used to score everyone again when the results page opened).</li>
+<li>New <code><a href="../reference/kit_count_calls.html">kit_count_calls()</a></code>: wraps a function and counts its calls, so tests can check that a slow step does not run again.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="developer-tools-0-11-0">Developer tools<a class="anchor" aria-label="anchor" href="#developer-tools-0-11-0"></a></h3>
+<ul><li>New <code><a href="../reference/kit_bench.html">kit_bench()</a></code> and <code><a href="../reference/kit_bench_compare.html">kit_bench_compare()</a></code>: seconds and peak memory (R’s) per step, before and after a change, side by side.</li>
+<li>New <code>kit_manifest_update(packages)</code>: changes only the named packages (and packages newly needed) and the file checksums in the cloud <code>manifest.json</code>, and keeps every other package at its version; making the whole file again would move twenty-odd packages to this computer’s versions (in kitsUI, shiny from 1.14 back to 1.13). It sets the session to UTF-8 while it runs when needed, takes a separate library (<code>lib</code>) for packages installed from a local folder, and leaves the manifest as it was on failure. On kitsUI it gave the same file, byte for byte, as the update made by hand. rsconnect and jsonlite are added to Suggests.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.10.1" id="kitdesign-0101-2026-12-05">kitDesign 0.10.1 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-0101-2026-12-05"></a></h2>
 <p>patch: performance. Pages open without waiting for Google Fonts, charts and tables are laid out again less often, and outputs are drawn again less often; nothing looks different and apps need no changes.</p>

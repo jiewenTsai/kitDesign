@@ -413,6 +413,8 @@ MIT © KIT
 
 - [`kit_download_button()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_download_button.md)
   : 下載按鈕（DownloadButton）
+- [`kit_download_writer()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_download_writer.md)
+  : 下載時才從 reactive 讀資料
 - [`kit_test_download()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_test_download.md)
   : 測試裡按下載按鈕
 
@@ -485,6 +487,8 @@ MIT © KIT
   : 一排細節（Details）
 - [`kit_detail()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_detail.md)
   : 一個細節：預設收起，標題一行小字
+- [`kit_lazy_detail()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_lazy_detail.md)
+  : 打開才計算的細節
 - [`kit_advanced()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_advanced.md)
   : 進階設定：預設收起
 - [`kit_settings_line()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_settings_line.md)
@@ -634,6 +638,26 @@ KIT 驗證標準與每個套件的驗證報告。
   : 分頁在後面時等久一點
 - [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_file_cache.md)
   : 檔案變了才重讀
+
+## 只算一次
+
+結果只在按執行時算；慢的部分打開才算、算過的留著；測試裡數一數呼叫幾次。
+
+- [`kit_memo()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_memo.md)
+  : 一次執行的快取：算過的留著
+- [`kit_count_calls()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_count_calls.md)
+  : 數一個函式被呼叫幾次（測試用）
+
+## 開發者工具
+
+每一步的秒數與尖峰記憶體、前後對照；雲端版 manifest 只換指定的套件。
+
+- [`kit_bench()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_bench.md)
+  : 每一步的秒數與尖峰記憶體
+- [`kit_bench_compare()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_bench_compare.md)
+  : 同樣步驟的兩次計時並排
+- [`kit_manifest_update()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_manifest_update.md)
+  : manifest.json 只換指定的套件
 
 ## 對話側欄（Chat）
 

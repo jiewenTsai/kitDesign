@@ -65,6 +65,16 @@ name).
 
 ## Details
 
+Memory: the session keeps `content` until it ends or the button is
+registered again, and `content` keeps every object it can see. A
+`content` written inside
+[`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) next to a
+large table it uses keeps that table, even after the result is cleared
+(in kitJoin this kept about 800 MB). Give it a reactive and read it on
+click instead:
+[`kit_download_writer()`](https://jiewentsai.github.io/kitDesign/reference/kit_download_writer.md)
+does that.
+
 The file is written only when the user clicks download (`content(file)`,
 which can read reactives). If writing fails: the error goes to the log
 (" 下載失敗（檔名）：…", " download failed (file name): …"), this
@@ -89,6 +99,8 @@ MIME type don't add an extra one.
 
 ## See also
 
+[`kit_download_writer()`](https://jiewentsai.github.io/kitDesign/reference/kit_download_writer.md)
+(read the data on click),
 [`kit_test_download()`](https://jiewentsai.github.io/kitDesign/reference/kit_test_download.md)
 (for tests)
 
@@ -97,9 +109,10 @@ MIME type don't add an extra one.
 ``` r
 if (interactive()) {
   server <- function(input, output, session) {
+    data <- shiny::reactive(mtcars)
     output$dl_ui <- shiny::renderUI(kit_download_button(
       session, "dl", "下載 CSV", "第一波 資料.csv",   # "Download CSV", "Wave 1 data.csv"
-      function(file) utils::write.csv(mtcars, file)
+      kit_download_writer(data, function(df, file) utils::write.csv(df, file))
     ))
   }
 }

@@ -25,7 +25,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -474,7 +474,7 @@ kitDesign</strong>; otherwise the cloud installs the old version and the
 app breaks as soon as it opens.</li>
 <li>
 <strong>Don’t regenerate the whole file</strong>:
-<code>rsconnect::writeManifest()</code> upgrades every CRAN package to
+<code><a href="https://rstudio.github.io/rsconnect/reference/writeManifest.html" class="external-link">rsconnect::writeManifest()</a></code> upgrades every CRAN package to
 the latest version at once (once it upgraded 17 at a time, including
 readr, which had problems). Change only the entry you need
 (e.g. kitDesign) and the checksums of changed files, and check the

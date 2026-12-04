@@ -8,6 +8,14 @@
 [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html)
 裡：重畫時重新註冊，網址跟著換，不會拿到舊檔。
 
+記憶體：session 會留著 `content`，直到結束或按鈕重新註冊；`content`
+留著它看得到的每一個物件。 在
+[`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) 裡寫的
+`content` 如果用到旁邊的大表，結果清掉以後那張表還在（kitJoin
+因此多留了約 800 MB）。 改成給它一個
+reactive、按下載時才讀：[`kit_download_writer()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_download_writer.md)
+就是這樣做。
+
 ## Usage
 
 ``` r
@@ -72,16 +80,17 @@ MIME；其他（`.sav`、`.csv.gz`） 都是 `application/octet-stream`，照 MI
 
 ## See also
 
-[`kit_test_download()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_test_download.md)（測試用）
+[`kit_download_writer()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_download_writer.md)（按下載時才讀資料）、[`kit_test_download()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_test_download.md)（測試用）
 
 ## Examples
 
 ``` r
 if (interactive()) {
   server <- function(input, output, session) {
+    data <- shiny::reactive(mtcars)
     output$dl_ui <- shiny::renderUI(kit_download_button(
       session, "dl", "下載 CSV", "第一波 資料.csv",
-      function(file) utils::write.csv(mtcars, file)
+      kit_download_writer(data, function(df, file) utils::write.csv(df, file))
     ))
   }
 }

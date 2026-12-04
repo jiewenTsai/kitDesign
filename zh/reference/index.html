@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -380,6 +380,13 @@
 
         <dt>
 
+          <code><a href="kit_download_writer.html">kit_download_writer()</a></code>
+
+        </dt>
+        <dd>下載時才從 reactive 讀資料</dd>
+
+        <dt>
+
           <code><a href="kit_test_download.html">kit_test_download()</a></code>
 
         </dt>
@@ -562,6 +569,13 @@
 
         </dt>
         <dd>一個細節：預設收起，標題一行小字</dd>
+
+        <dt>
+
+          <code><a href="kit_lazy_detail.html">kit_lazy_detail()</a></code>
+
+        </dt>
+        <dd>打開才計算的細節</dd>
 
         <dt>
 
@@ -937,6 +951,59 @@
         </dt>
         <dd>檔案變了才重讀</dd>
       </dl></div><div class="section level2">
+      <h2 id="--5">只算一次<a class="anchor" aria-label="anchor" href="#--5"></a></h2>
+
+      <div class="section-desc"><p>結果只在按執行時算；慢的部分打開才算、算過的留著；測試裡數一數呼叫幾次。</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="kit_memo.html">kit_memo()</a></code>
+
+        </dt>
+        <dd>一次執行的快取：算過的留著</dd>
+
+        <dt>
+
+          <code><a href="kit_count_calls.html">kit_count_calls()</a></code>
+
+        </dt>
+        <dd>數一個函式被呼叫幾次（測試用）</dd>
+      </dl></div><div class="section level2">
+      <h2 id="--6">開發者工具<a class="anchor" aria-label="anchor" href="#--6"></a></h2>
+
+      <div class="section-desc"><p>每一步的秒數與尖峰記憶體、前後對照；雲端版 manifest 只換指定的套件。</p></div>
+
+      <dl></dl></div><div class="section level2">
+
+
+
+
+      <dl><dt>
+
+          <code><a href="kit_bench.html">kit_bench()</a></code>
+
+        </dt>
+        <dd>每一步的秒數與尖峰記憶體</dd>
+
+        <dt>
+
+          <code><a href="kit_bench_compare.html">kit_bench_compare()</a></code>
+
+        </dt>
+        <dd>同樣步驟的兩次計時並排</dd>
+
+        <dt>
+
+          <code><a href="kit_manifest_update.html">kit_manifest_update()</a></code>
+
+        </dt>
+        <dd>manifest.json 只換指定的套件</dd>
+      </dl></div><div class="section level2">
       <h2 id="-chat-">對話側欄（Chat）<a class="anchor" aria-label="anchor" href="#-chat-"></a></h2>
 
       <div class="section-desc"><p>和模型對話的側欄、一輪對話的各個區塊、摘要卡、用量條；接模型的部分由 app 自己寫。</p></div>
@@ -1002,7 +1069,7 @@
         </dt>
         <dd>對話側欄範例 app</dd>
       </dl></div><div class="section level2">
-      <h2 id="--5">頁面行為<a class="anchor" aria-label="anchor" href="#--5"></a></h2>
+      <h2 id="--7">頁面行為<a class="anchor" aria-label="anchor" href="#--7"></a></h2>
 
       <div class="section-desc"><p>捲到結果、打開收合、離開前提醒。</p></div>
 

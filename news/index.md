@@ -1,5 +1,71 @@
 # Changelog
 
+## kitDesign 0.11.0 (2026-12-05)
+
+minor: what made kitsUI and kitJoin faster and lighter on memory, for
+every app. Existing apps need no changes; the new ways are in each
+function’s help.
+
+### Downloads that keep no data
+
+- New `kit_download_writer(data, writer)`: makes the `content` of
+  [`kit_download_button()`](https://jiewentsai.github.io/kitDesign/reference/kit_download_button.md)
+  and reads the data with `isolate(data())` on click. The button keeps
+  only the reactive and the writer, not the data. A `content` written
+  inside [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html)
+  next to a large table keeps that table for as long as the session
+  lives (in kitJoin, about 800 MB). The help and example of
+  [`kit_download_button()`](https://jiewentsai.github.io/kitDesign/reference/kit_download_button.md)
+  now use it.
+
+### Compute once
+
+- New
+  [`kit_memo()`](https://jiewentsai.github.io/kitDesign/reference/kit_memo.md):
+  a cache for one run. A key (wave, items, settings) is computed once;
+  each part of the key is written with its length, so names cannot run
+  into each other; with `max_mb` the oldest values are dropped. In
+  kitsUI, going back to all items after excluding one took about 4
+  minutes and now takes 1 second.
+- New
+  [`kit_lazy_detail()`](https://jiewentsai.github.io/kitDesign/reference/kit_lazy_detail.md):
+  a detail computed only when opened. Shiny does not compute what is not
+  shown, so the
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) of its
+  output runs when the user opens it; until then it shows “Computing…”.
+  In kitsUI the results after excluding one item went from about 17
+  minutes to 5 seconds, with the slow part computed when opened.
+- [`kit_run_tab_server()`](https://jiewentsai.github.io/kitDesign/reference/kit_run_tab_ui.md)
+  also returns `memo` (a
+  [`kit_memo()`](https://jiewentsai.github.io/kitDesign/reference/kit_memo.md)),
+  cleared when a run starts and when the result goes out of date; its
+  help has a “Compute once” note: the result is computed only by the
+  primary button and the rest of the page reads `result()` (kitsUI used
+  to score everyone again when the results page opened).
+- New
+  [`kit_count_calls()`](https://jiewentsai.github.io/kitDesign/reference/kit_count_calls.md):
+  wraps a function and counts its calls, so tests can check that a slow
+  step does not run again.
+
+### Developer tools
+
+- New
+  [`kit_bench()`](https://jiewentsai.github.io/kitDesign/reference/kit_bench.md)
+  and
+  [`kit_bench_compare()`](https://jiewentsai.github.io/kitDesign/reference/kit_bench_compare.md):
+  seconds and peak memory (R’s) per step, before and after a change,
+  side by side.
+- New `kit_manifest_update(packages)`: changes only the named packages
+  (and packages newly needed) and the file checksums in the cloud
+  `manifest.json`, and keeps every other package at its version; making
+  the whole file again would move twenty-odd packages to this computer’s
+  versions (in kitsUI, shiny from 1.14 back to 1.13). It sets the
+  session to UTF-8 while it runs when needed, takes a separate library
+  (`lib`) for packages installed from a local folder, and leaves the
+  manifest as it was on failure. On kitsUI it gave the same file, byte
+  for byte, as the update made by hand. rsconnect and jsonlite are added
+  to Suggests.
+
 ## kitDesign 0.10.1 (2026-12-05)
 
 patch: performance. Pages open without waiting for Google Fonts, charts

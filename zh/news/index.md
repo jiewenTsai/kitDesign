@@ -1,5 +1,54 @@
 # Changelog
 
+## kitDesign 0.11.0 (2026-12-05)
+
+minor：kitsUI 與 kitJoin 變快、變省記憶體的做法放進來。舊的 app
+不用改；新寫法見各函式說明。
+
+### 下載不留資料
+
+- 新的 `kit_download_writer(data, writer)`：做出
+  [`kit_download_button()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_download_button.md)
+  的 `content`，按下載時才用 `isolate(data())` 讀資料。 按鈕只留著
+  reactive 和寫檔函式，不留資料。在
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) 裡直接寫的
+  `content` 如果用到旁邊的大表，session 會一直留著那張表 （kitJoin
+  因此多留了約 800
+  MB）。[`kit_download_button()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_download_button.md)
+  的說明與範例改用這個寫法。
+
+### 只算一次
+
+- 新的
+  [`kit_memo()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_memo.md)：一次執行的快取。同一個鍵（波次、題目、設定）只算一次，鍵的每一段前面寫上長度，名字裡有什麼字都不會混；
+  可設 `max_mb`，超過時從最舊的丟。kitsUI 排除一題後改回全部題目，從約 4
+  分鐘變成 1 秒。
+- 新的
+  [`kit_lazy_detail()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_lazy_detail.md)：打開才計算的細節。收起來的內容
+  Shiny 不算，所以裡面 output 的
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html)
+  等使用者打開才執行； 回來之前顯示「計算中…」。kitsUI
+  排除一題後的結果從約 17 分鐘變成 5 秒，慢的部分打開才算。
+- [`kit_run_tab_server()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_run_tab_ui.md)
+  多回傳
+  `memo`（[`kit_memo()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_memo.md)），開始執行與結果過期時清掉；說明加上「只算一次」：結果只在按主要按鈕時算，
+  其他地方讀 `result()`（kitsUI 以前打開結果頁會再計分一次）。
+- 新的
+  [`kit_count_calls()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_count_calls.md)：包住一個函式數它被呼叫幾次，測試裡檢查慢的步驟沒有多跑。
+
+### 開發者工具
+
+- 新的
+  [`kit_bench()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_bench.md)、[`kit_bench_compare()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_bench_compare.md)：每一步的秒數與尖峰記憶體（R
+  的記憶體），改程式前後並排比。
+- 新的 `kit_manifest_update(packages)`：雲端版的 `manifest.json`
+  只換指定的套件（和新需要的套件）與檔案檢查碼，其他套件留在原本的版本；
+  整份重做會把二十幾個套件換成這台電腦的版本（kitsUI 會讓 shiny 從 1.14
+  退回 1.13）。session 不是 UTF-8 時暫時設成 UTF-8；
+  從本機資料夾裝的套件可以改用 `lib` 指定的套件庫；失敗時 manifest
+  不動。在 kitsUI 上做出的檔和手動改的一個位元都不差。
+  rsconnect、jsonlite 加入 Suggests。
+
 ## kitDesign 0.10.1 (2026-12-05)
 
 patch：效能。頁面打開不用等 Google

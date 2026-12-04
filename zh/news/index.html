@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.9.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.10.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,29 @@
       <small>Source: <a href="https://github.com/jiewenTsai/kitDesign/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.10.0" id="kitdesign-0100-2026-12-05">kitDesign 0.10.0 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-0100-2026-12-05"></a></h2>
+<p>minor：對話側欄（從 treehouse 搬過來，只搬樣子和瀏覽器端，接模型的部分留在 app）；純粹加東西，app 不用改，現有元件的樣子與行為都不變。</p>
+<div class="section level3">
+<h3 id="對話側欄-0-10-0">對話側欄<a class="anchor" aria-label="anchor" href="#%E5%B0%8D%E8%A9%B1%E5%81%B4%E6%AC%84-0-10-0"></a></h3>
+<ul><li>
+<code>kit_chat_panel(id, ..., title, sub, meta, input, fab_state, side)</code>：下方角落一顆圓鈕打開的側欄，標題列（加寬、收起來）、 一行資訊、會捲動的對話、輸入框；寬螢幕時頁面讓出位置。瀏覽器記住開著沒有、加寬沒有； <code>input$&lt;id&gt;_open</code> 說側欄開著沒有，關著時裡面的 output 不畫。一頁放一個。</li>
+<li>
+<code>kit_chat_input(id, ..., placeholder, send_label, rows)</code>：輸入框和一排按鈕。送出按鈕或 Ctrl／⌘ + Enter 設定 <code>input$&lt;id&gt;_submit</code>（<code>text</code>、<code>n</code>）；字留在框裡，直到伺服器呼叫 <code><a href="../reference/kit_chat_clear.html">kit_chat_clear()</a></code>，app 不收的訊息不會不見。</li>
+<li>
+<code>kit_chat_clear(id)</code>、<code>kit_chat_open(id, open)</code>：從伺服器清空輸入框、打開或收起側欄；模組裡也能用。</li>
+<li>一輪對話的區塊：<code><a href="../reference/kit_chat_blocks.html">kit_chat_turn()</a></code>、<code><a href="../reference/kit_chat_blocks.html">kit_chat_user()</a></code>（照打的樣子）、<code><a href="../reference/kit_chat_blocks.html">kit_chat_reply()</a></code>（安全的 Markdown）、 <code><a href="../reference/kit_chat_blocks.html">kit_chat_tools()</a></code>（做了什麼，小的等寬字）、<code><a href="../reference/kit_chat_blocks.html">kit_chat_note()</a></code>、<code><a href="../reference/kit_chat_blocks.html">kit_chat_wait()</a></code>、<code><a href="../reference/kit_chat_blocks.html">kit_chat_status()</a></code>、 <code><a href="../reference/kit_chat_blocks.html">kit_chat_alert()</a></code>（被擋下的動作、等著開始的工作）。</li>
+<li>
+<code>kit_chat_summary(status, result, ask, options, suggest)</code>：一輪結束的摘要卡；最新一輪的選項是按鈕，按一下就回答。</li>
+<li>
+<code>kit_meter(label, pct, note)</code>：用量條（內容視窗、每週用量），50% 起黃、80% 起紅。</li>
+<li>
+<code>kit_safe_markdown(text)</code>：給模型的文字用的 Markdown：HTML 照字面顯示，只留網頁和 email 連結（開新分頁）， 寬表格自己左右捲，公式留給 MathJax（app 有載時排版）。要 commonmark（Suggests），沒裝時照原文顯示。</li>
+<li>有新內容時對話捲到最下面，使用者往上捲在讀時不動。</li>
+<li>
+<code><a href="../reference/kit_chat_demo.html">kit_chat_demo()</a></code>：不接模型的範例 app，回答就是照著回給你，用來看樣子和試操作。</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.9.0" id="kitdesign-090-2026-12-05">kitDesign 0.9.0 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-090-2026-12-05"></a></h2>
 <p>minor：讓 app 閒著時不忙的伺服器小工具，加上逐行差異與有動作的提示框（從 treehouse 搬過來）；純粹加東西，app 不用改，現有元件的樣子與行為都不變。</p>

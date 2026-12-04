@@ -25,8 +25,8 @@ use_kit_validation(path = ".")
 ``` r
 pkg <- file.path(tempdir(), "mypkg")
 dir.create(pkg)
-#> Warning: '/tmp/RtmppbnEUc/mypkg' already exists
+#> Warning: '/tmp/RtmplkInrI/mypkg' already exists
 writeLines(c("Package: mypkg", "Version: 0.1.0"), file.path(pkg, "DESCRIPTION"))
 use_kit_validation(pkg)
-#> Already there: /tmp/RtmppbnEUc/mypkg/inst/validation/validation.md
+#> Already there: /tmp/RtmplkInrI/mypkg/inst/validation/validation.md
 ```

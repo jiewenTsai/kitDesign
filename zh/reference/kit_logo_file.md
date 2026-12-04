@@ -30,5 +30,5 @@ kit_logo_file(file = "kit-logo.svg")
 
 ``` r
 kit_logo_file("kit-logo.svg")
-#> [1] "kitDesign-logo-0.9.0/kit-logo.svg"
+#> [1] "kitDesign-logo-0.10.0/kit-logo.svg"
 ```

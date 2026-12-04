@@ -356,6 +356,36 @@ KIT 驗證標準與每個套件的驗證報告。
 - [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_file_cache.md)
   : 檔案變了才重讀
 
+## 對話側欄（Chat）
+
+和模型對話的側欄、一輪對話的各個區塊、摘要卡、用量條；接模型的部分由 app
+自己寫。
+
+- [`kit_chat_panel()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_panel.md)
+  : 對話側欄（Chat）
+- [`kit_chat_input()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_input.md)
+  : 對話輸入框
+- [`kit_chat_clear()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_clear.md)
+  [`kit_chat_open()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_clear.md)
+  : 從伺服器清空輸入框、打開或收起側欄
+- [`kit_chat_turn()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_user()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_reply()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_tools()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_note()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_wait()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_status()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  [`kit_chat_alert()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)
+  : 一輪對話的各個區塊
+- [`kit_chat_summary()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_summary.md)
+  : 一輪結束的摘要卡
+- [`kit_meter()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_meter.md)
+  : 用量條（Meter）
+- [`kit_safe_markdown()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_safe_markdown.md)
+  : 給模型的文字用的安全 Markdown
+- [`kit_chat_demo()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_demo.md)
+  : 對話側欄範例 app
+
 ## 頁面行為
 
 捲到結果、打開收合、離開前提醒。

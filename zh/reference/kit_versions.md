@@ -28,5 +28,5 @@ kit_versions(package = NULL)
 ``` r
 kit_versions()
 #> kitDesign 
-#>   "0.9.0" 
+#>  "0.10.0" 
 ```

@@ -683,6 +683,36 @@ files read only when they change.
 - [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/reference/kit_file_cache.md)
   : Read a file again only when it changes
 
+## Chat panel
+
+A side panel for talking to a model, the blocks of a turn, a summary
+card and meters; talking to the model stays in the app.
+
+- [`kit_chat_panel()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_panel.md)
+  : Chat side panel
+- [`kit_chat_input()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_input.md)
+  : Chat input box
+- [`kit_chat_clear()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_clear.md)
+  [`kit_chat_open()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_clear.md)
+  : Clear or open the chat panel from the server
+- [`kit_chat_turn()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_user()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_reply()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_tools()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_note()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_wait()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_status()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  [`kit_chat_alert()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_blocks.md)
+  : Blocks of a conversation
+- [`kit_chat_summary()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_summary.md)
+  : Summary card at the end of a turn
+- [`kit_meter()`](https://jiewentsai.github.io/kitDesign/reference/kit_meter.md)
+  : Meter
+- [`kit_safe_markdown()`](https://jiewentsai.github.io/kitDesign/reference/kit_safe_markdown.md)
+  : Markdown made safe for text from a model
+- [`kit_chat_demo()`](https://jiewentsai.github.io/kitDesign/reference/kit_chat_demo.md)
+  : Chat panel demo app
+
 ## Page behavior
 
 Scroll to the result, open collapsed sections, warn before leaving.

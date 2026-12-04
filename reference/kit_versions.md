@@ -29,5 +29,5 @@ A named character vector, for example
 ``` r
 kit_versions()
 #> kitDesign 
-#>   "0.9.0" 
+#>  "0.10.0" 
 ```

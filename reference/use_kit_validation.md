@@ -27,5 +27,5 @@ pkg <- file.path(tempdir(), "mypkg")
 dir.create(pkg)
 writeLines(c("Package: mypkg", "Version: 0.1.0"), file.path(pkg, "DESCRIPTION"))
 use_kit_validation(pkg)
-#> Wrote /tmp/RtmppbnEUc/mypkg/inst/validation/validation.md
+#> Wrote /tmp/RtmplkInrI/mypkg/inst/validation/validation.md
 ```

@@ -1,5 +1,38 @@
 # Changelog
 
+## kitDesign 0.10.0 (2026-12-05)
+
+minor：對話側欄（從 treehouse
+搬過來，只搬樣子和瀏覽器端，接模型的部分留在 app）；純粹加東西，app
+不用改，現有元件的樣子與行為都不變。
+
+### 對話側欄
+
+- `kit_chat_panel(id, ..., title, sub, meta, input, fab_state, side)`：下方角落一顆圓鈕打開的側欄，標題列（加寬、收起來）、
+  一行資訊、會捲動的對話、輸入框；寬螢幕時頁面讓出位置。瀏覽器記住開著沒有、加寬沒有；
+  `input$<id>_open` 說側欄開著沒有，關著時裡面的 output
+  不畫。一頁放一個。
+- `kit_chat_input(id, ..., placeholder, send_label, rows)`：輸入框和一排按鈕。送出按鈕或
+  Ctrl／⌘ + Enter 設定
+  `input$<id>_submit`（`text`、`n`）；字留在框裡，直到伺服器呼叫
+  [`kit_chat_clear()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_clear.md)，app
+  不收的訊息不會不見。
+- `kit_chat_clear(id)`、`kit_chat_open(id, open)`：從伺服器清空輸入框、打開或收起側欄；模組裡也能用。
+- 一輪對話的區塊：[`kit_chat_turn()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)、[`kit_chat_user()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)（照打的樣子）、[`kit_chat_reply()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)（安全的
+  Markdown）、
+  [`kit_chat_tools()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)（做了什麼，小的等寬字）、[`kit_chat_note()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)、[`kit_chat_wait()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)、[`kit_chat_status()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)、
+  [`kit_chat_alert()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_blocks.md)（被擋下的動作、等著開始的工作）。
+- `kit_chat_summary(status, result, ask, options, suggest)`：一輪結束的摘要卡；最新一輪的選項是按鈕，按一下就回答。
+- `kit_meter(label, pct, note)`：用量條（內容視窗、每週用量），50%
+  起黃、80% 起紅。
+- `kit_safe_markdown(text)`：給模型的文字用的 Markdown：HTML
+  照字面顯示，只留網頁和 email 連結（開新分頁），
+  寬表格自己左右捲，公式留給 MathJax（app 有載時排版）。要
+  commonmark（Suggests），沒裝時照原文顯示。
+- 有新內容時對話捲到最下面，使用者往上捲在讀時不動。
+- [`kit_chat_demo()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_chat_demo.md)：不接模型的範例
+  app，回答就是照著回給你，用來看樣子和試操作。
+
 ## kitDesign 0.9.0 (2026-12-05)
 
 minor：讓 app 閒著時不忙的伺服器小工具，加上逐行差異與有動作的提示框（從

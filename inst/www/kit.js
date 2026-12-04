@@ -14,6 +14,8 @@
  *  7. 下載按鈕（kit_download_button()）：在背景拿檔案再存檔，頁面不離開。
  *  8. kit-unload-guard：有結果時，關掉或重新整理分頁前先問一次（kit_unload_guard()）。
  *  9. 「複製」按鈕（.kit-copy）：複製下一個元素（程式碼框）的文字，按了顯示「已複製」1.5 秒。
+ * 10. kit_visible：分頁在前面是 TRUE、藏到後面是 FALSE（kit_tick_ms() 用它在後面時放慢計時）。
+ * 11. 差異列（kit_diff_ui()）標題上的按鈕：按了不會打開或收起那一列。
  */
 (function() {
   var $ = window.jQuery;
@@ -210,8 +212,22 @@
     Shiny.addCustomMessageHandler('kit-unload-guard', function(on) { guard = !!on; });
   }
   register();
+
+  // 10. 分頁在不在前面：連上時送一次，之後每次切換再送
+  function sendVisible() {
+    if (window.Shiny && Shiny.setInputValue) Shiny.setInputValue('kit_visible', !document.hidden);
+  }
+  document.addEventListener('visibilitychange', sendVisible);
+
+  // 11. 差異列標題裡的按鈕：取消 <summary> 的預設動作（開合），按鈕自己的 click 照常
+  document.addEventListener('click', function(e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.kit-diff > summary .kit-diff-action')) e.preventDefault();
+  }, true);
+
   if ($) {
     $(document).on('shiny:connected', register);
+    $(document).on('shiny:connected', sendVisible);
     $(document).on('shiny:disconnected', function() { guard = false; });
   }
 })();

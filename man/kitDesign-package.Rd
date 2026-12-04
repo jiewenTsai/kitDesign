@@ -36,10 +36,5 @@ Useful links:
 \author{
 \strong{Maintainer}: Jie-Wen Tsai \email{tsai.jiewen@gmail.com}
 
-Authors:
-\itemize{
-  \item Jie-Wen Tsai \email{tsai.jiewen@gmail.com}
-}
-
 }
 \keyword{internal}

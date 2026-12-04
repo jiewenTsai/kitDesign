@@ -1,7 +1,7 @@
 Package: kitDesign
 Title: Shared 'Shiny' User Interface Components for KIT Research Tools
-Version: 0.8.0
-Date: 2026-11-04
+Version: 0.9.0
+Date: 2026-12-05
 Authors@R: person("Jie-Wen", "Tsai", email = "tsai.jiewen@gmail.com", role = c("aut", "cre"))
 Description: The shared user interface layer of the KIT research tools built
     with 'shiny': a 'bslib' theme based on Bootswatch Brite, the KIT style
@@ -11,7 +11,8 @@ Description: The shared user interface layer of the KIT research tools built
     checklists, step tabs, diagrams, tables and a 'plotly' chart style),
     a skeleton for tabs with one run button (page order and status flow),
     plus a few server-side helpers (run gate, scroll to result, tab states,
-    notifications, number formatting, user-facing errors), value objects
+    notifications, number formatting, user-facing errors, timers that stay
+    quiet when nothing changes, a file cache, a line diff), value objects
     for status boxes, checklists and code, 'shiny' modules for the stateful
     pieces (step cards, step tabs, run gate, code panel) and a scaffold for
     new apps. Load it with one call to kit_page() and build the page from
@@ -29,6 +30,7 @@ Imports:
     shiny,
     utils
 Suggests:
+    diffobj,
     DT,
     htmlwidgets,
     knitr,

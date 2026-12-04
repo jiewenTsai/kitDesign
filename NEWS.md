@@ -1,3 +1,33 @@
+# kitDesign 0.9.0 (2026-12-05)
+
+minor：讓 app 閒著時不忙的伺服器小工具，加上逐行差異與有動作的提示框（從 treehouse 搬過來）；純粹加東西，app 不用改，現有元件的樣子與行為都不變。
+
+## 伺服器小工具
+
+* `kit_keep_if_changed(r, initial)`：跟著 `r()`，但值真的變了才往下傳；輪詢的狀態包起來再畫，
+  值沒變就不重畫（`renderUI()` 每畫一次，瀏覽器就把每個 output 看不看得到送回來）。
+* `kit_every(ms, fn, session, on_error)`：每隔 `ms` 毫秒跑一次 `fn()`，用 Shiny 自己的計時器
+  （`observe()` ＋ `invalidateLater()`），不用 `later::later()`（Shiny 會把它的秒當毫秒，app 一直忙）。
+  `session = NULL` 是整個 app 一個、沒開瀏覽器也跑；`fn()` 出錯交給 `on_error`，工作不會停；回傳的 observer 可以 `$destroy()`。
+* `kit_tick_ms(ms, hidden_ms = 30000)`：分頁在前面時是 `ms`，藏到後面時至少 `hidden_ms`；模組裡也能用。
+  `kit.js` 新送一個 input：`kit_visible`（連上時與每次切換分頁時）。
+* `kit_file_cache(fun, default)`：包住讀檔函式，同一個檔的大小和修改時間（到微秒）沒變就不再讀。
+
+## 元件
+
+* `kit_line_diff(old, new, context = 2)`：兩份文字的逐行差異，每行開頭是 `+`、`-`、空白或 `@`（略過的一段）。
+  裝了 diffobj（Suggests）用它的編譯版比對，很快；沒裝用 R 自己的比對。
+* `kit_diff_ui(diff, title, label, action, open, empty)`：可收合的一列，標題是檔名、加幾行減幾行、右邊一個小按鈕；
+  打開是上色的差異（加的綠、刪的紅、略過的灰），行首的記號留著，不靠顏色也分得出來。按標題上的按鈕不會開合那一列。
+* `kit_notice(title, ..., action, note, warn = TRUE)`：有動作的提示框：找到什麼（粗體）、細節、修好它的按鈕、
+  按了會怎樣。和 `kit_callout()` 不同，按鈕放在框裡，因為它修的就是框裡說的事。
+* 新的 CSS class：`.kit-notice`、`.kit-notice-title`、`.kit-notice-action`、`.kit-notice-note`；
+  `.kit-diff`、`.kit-diff-label`、`.kit-diff-count`、`.kit-diff-n-add`、`.kit-diff-n-del`、`.kit-diff-action`、
+  `.kit-diff-body`、`.kit-diff-add`、`.kit-diff-del`、`.kit-diff-gap`、`.kit-diff-ctx`。
+
+## 文件
+
+* 套件開發須知新的一節「沒事的時候不要忙」：上面這些小工具什麼時候用，以及怎麼檢查 app 閒著時的 CPU。
 # kitDesign 0.8.0
 
 * The KIT validation standard: `inst/validation/criteria.md` (bounded checks by output and error

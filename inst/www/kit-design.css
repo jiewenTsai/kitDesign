@@ -255,3 +255,34 @@ table.dataTable.kit-dt.compact > tbody > tr > td.dataTables_empty { color: #5a5a
 
 /* 一排按鈕（流程內的一般按鈕＋小按鈕）：間距 sp-2，放不下就換行 */
 .kit-buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.6rem; }
+
+/* 有動作的提示框（kit_notice()）：標題、內容、修好它的按鈕、按鈕會做什麼 */
+.kit-notice-title { display: block; margin-bottom: 0.3rem; }
+.kit-notice-action { margin-top: 0.6rem; }
+.kit-notice-note { margin: 0.35rem 0 0; }
+
+/* 逐行差異（kit_diff_ui()）：加的綠、刪的紅、略過的灰；行首的 +/- 留著，不靠顏色也分得出來 */
+.kit-diff { margin: 0.3rem 0; }
+.kit-diff > summary { cursor: pointer; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.6rem; }
+.kit-diff > summary > code { font-size: 0.85rem; }
+.kit-diff-label { color: #5a5a5a; font-size: 0.85rem; }
+.kit-diff-count { font-family: var(--bs-font-monospace); font-size: 0.82rem; font-variant-numeric: tabular-nums; }
+.kit-diff-n-add { color: #1e6b34; }
+.kit-diff-n-del { color: #a32020; }
+.kit-diff-action { margin-left: auto; }
+.kit-diff-body {
+  margin: 0.4rem 0 0.6rem;
+  max-height: 24rem;
+  overflow: auto;
+  padding: 0.4rem 0;
+  border: 1px solid #d0d0d0;
+  border-radius: 0.375rem;
+  background: #fff;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  white-space: pre;
+}
+.kit-diff-body > span { display: block; padding: 0 0.6rem; min-height: 1.45em; }
+.kit-diff-add { background: #e6f4ea; color: #12421f; }
+.kit-diff-del { background: #fdecea; color: #6b1212; }
+.kit-diff-gap { color: #6b6b6b; font-style: italic; }

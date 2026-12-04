@@ -235,6 +235,21 @@ reference:
       - kit_stepcards_ui
       - kit_run_gate_ui
       - kit_code_panel_ui
+  - title: Notice with an action (Notice)
+    desc: A problem the user can fix in one step; the button goes inside the box.
+    contents:
+      - kit_notice
+  - title: Line diff (Diff)
+    contents:
+      - kit_line_diff
+      - kit_diff_ui
+  - title: Quiet when idle
+    desc: Periodic jobs, redraw only on change, slower timers in hidden tabs, files read only when they change.
+    contents:
+      - kit_every
+      - kit_keep_if_changed
+      - kit_tick_ms
+      - kit_file_cache
   - title: Page behavior
     desc: Scroll to the result, open collapsed sections, warn before leaving.
     contents:

@@ -234,6 +234,21 @@ reference:
       - kit_stepcards_ui
       - kit_run_gate_ui
       - kit_code_panel_ui
+  - title: 有動作的提示框（Notice）
+    desc: 找到一個可以一鍵修好的問題：按鈕放在框裡。
+    contents:
+      - kit_notice
+  - title: 逐行差異（Diff）
+    contents:
+      - kit_line_diff
+      - kit_diff_ui
+  - title: 閒著時不忙
+    desc: 定時工作、值變了才重畫、分頁在後面時放慢、檔案沒變就不重讀。
+    contents:
+      - kit_every
+      - kit_keep_if_changed
+      - kit_tick_ms
+      - kit_file_cache
   - title: 頁面行為
     desc: 捲到結果、打開收合、離開前提醒。
     contents:

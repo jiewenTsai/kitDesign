@@ -43,21 +43,21 @@ treehouse 搬過來）；純粹加東西，app 不用改，現有元件的樣子
 ### 文件
 
 - 套件開發須知新的一節「沒事的時候不要忙」：上面這些小工具什麼時候用，以及怎麼檢查
-  app 閒著時的 CPU。 \# kitDesign 0.8.0 (2026-11-04)
+  app 閒著時的 CPU。
+
+## kitDesign 0.8.0 (2026-11-04)
 
 - The KIT validation standard: `inst/validation/criteria.md` (bounded
   checks by output and error type, a fixed quantity per layer,
   acceptance criteria before generation, a regression test for every
   fault, mutation testing, four metrics). Every KIT package keeps a
   report in `inst/validation/validation.md`.
-
 - [`kit_validation()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_validation.md)
   opens a package’s report (or the standard);
   [`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_validation.md)
   gives its GitHub address;
   [`use_kit_validation()`](https://jiewentsai.github.io/kitDesign/zh/reference/use_kit_validation.md)
   adds the report template to a new package.
-
 - `kit_page(validation = TRUE)` (and
   [`kit_header()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_header.md),
   [`kit_app_meta()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_app_meta.md))

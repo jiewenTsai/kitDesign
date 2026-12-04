@@ -142,8 +142,11 @@ kit_chart_sequential <- function(brand = kit_current_brand()) {
 #'   - `"keep"`: leave the legend position alone (only change the font).
 #' @param colorscale When `TRUE` (default), heatmap-type traces switch to [kit_chart_sequential()];
 #'   when `FALSE`, the original color scale is kept.
-#' @param fonts When `TRUE` (default), attaches the rounded typeface from Google Fonts
-#'   ([kit_plotly_fonts()]), so a downloaded single HTML file also uses the app's typeface.
+#' @param fonts When `TRUE`, attaches the rounded typeface from Google Fonts
+#'   ([kit_plotly_fonts()]), so a single HTML file saved from the chart also uses the app's
+#'   typeface. The default is `TRUE` outside a running Shiny app and `FALSE` inside one: the app's
+#'   page already has the typeface, and linking it again would make every chart fetch it from
+#'   Google. For a chart an app saves as HTML (a download handler), call [kit_plotly_fonts()] on it.
 #' @param filename The file name (without extension) for the toolbar's "download PNG" and
 #'   "download SVG".
 #' @param font_size Body text size (px); the other sizes are derived from it.
@@ -163,7 +166,7 @@ kit_chart_sequential <- function(brand = kit_current_brand()) {
 #' }
 #' @export
 kit_plotly_style <- function(p, legend = c("auto", "bottom", "right", "keep"),
-                             colorscale = TRUE, fonts = TRUE, filename = "kit-chart",
+                             colorscale = TRUE, fonts = !shiny::isRunning(), filename = "kit-chart",
                              font_size = 15, brand = kit_current_brand()) {
   kit_need_plotly("kit_plotly_style()")
   sequential <- kit_chart_sequential(brand)
@@ -291,7 +294,7 @@ kit_plotly_style <- function(p, legend = c("auto", "bottom", "right", "keep"),
 #' The `<link>` carries `data-external="1"`: when `saveWidget(selfcontained = TRUE)` bundles the
 #' file with pandoc, the font files are not embedded in the HTML (a Chinese typeface is split into
 #' hundreds of files, so embedding them would make the file very large).
-#' [kit_plotly_style()] already calls it by default (`fonts = TRUE`); attaching it twice to the
+#' [kit_plotly_style()] calls it outside a running Shiny app (`fonts`); attaching it twice to the
 #' same chart is the same as attaching it once.
 #'
 #' @param p A plotly chart (or another htmlwidget).

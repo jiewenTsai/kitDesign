@@ -84,24 +84,40 @@ kit_sav_safe_names <- function(cols) {
   reserved <- toupper(out) %in% KIT_SPSS_RESERVED
   out[reserved] <- paste0(out[reserved], "_")
   out <- vapply(out, kit_truncate_bytes, character(1), max_bytes = 64L, USE.NAMES = FALSE)
-  # 不分大小寫的重複：第二個起加上 _2、_3…
+  # Hash lookups instead of rescanning the names for each column: thousands of
+  # same-named columns take milliseconds, not minutes. Same result as checking
+  # each name against the names before it (renamed) and after it (as they are).
+  up <- toupper(out)
+  taken <- new.env(hash = TRUE, parent = emptyenv())
+  later <- new.env(hash = TRUE, parent = emptyenv())
+  first_k <- new.env(hash = TRUE, parent = emptyenv())
+  for (u in up) later[[u]] <- (later[[u]] %||% 0L) + 1L
   for (i in seq_along(out)) {
-    taken <- toupper(out[seq_len(i - 1)])
-    if (!toupper(out[i]) %in% taken) next
-    k <- 2L
-    repeat {
-      tail <- paste0("_", k)
-      candidate <- paste0(kit_truncate_bytes(out[i], 64L - nchar(tail, "bytes")), tail)
-      if (!toupper(candidate) %in% c(taken, toupper(out[-seq_len(i)]))) break
-      k <- k + 1L
+    later[[up[i]]] <- later[[up[i]]] - 1L
+    if (!is.null(taken[[up[i]]])) {
+      # suffixes below first_k are taken for good, so the search starts there
+      k <- first_k[[up[i]]] %||% 2L
+      skip <- TRUE
+      repeat {
+        tail <- paste0("_", k)
+        candidate <- paste0(kit_truncate_bytes(out[i], 64L - nchar(tail, "bytes")), tail)
+        cu <- toupper(candidate)
+        if (is.null(taken[[cu]])) {
+          skip <- FALSE
+          if ((later[[cu]] %||% 0L) == 0L) break
+        } else if (skip) {
+          first_k[[up[i]]] <- k + 1L
+        }
+        k <- k + 1L
+      }
+      out[i] <- candidate
+      up[i] <- cu
     }
-    out[i] <- candidate
+    taken[[up[i]]] <- TRUE
   }
   out
 }
 
-#' @rdname kit_files
-#' @export
 kit_truncate_bytes <- function(x, max_bytes) {
   while (nchar(x, "bytes") > max_bytes) x <- substr(x, 1, nchar(x) - 1)
   x

@@ -14,9 +14,9 @@ A \code{\link[bslib:bs_theme]{bslib::bs_theme()}} object.
 }
 \description{
 Based on Bootswatch Brite (available from bslib 0.11.0), with KIT's colors; all text uses the
-rounded typeface Chiron GoRound TC, code uses JetBrains Mono. Both typefaces are downloaded by
-the browser from Google Fonts on demand (\code{local = FALSE}): CJK typefaces are split into hundreds
-of unicode-range pieces, so the server does not fetch every font file at startup.
+rounded typeface Chiron GoRound TC, code uses JetBrains Mono. The font files come with the theme
+(\code{\link[=kit_fonts]{kit_fonts()}}): served by the app from a cache on this computer, so pages do not wait for
+Google Fonts.
 }
 \details{
 You usually do not need to call it yourself: \code{\link[=kit_page]{kit_page()}} already uses it.

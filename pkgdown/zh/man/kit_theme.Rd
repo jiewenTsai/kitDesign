@@ -14,9 +14,8 @@ kit_theme(brand = kit_current_brand())
 }
 \description{
 以 Bootswatch Brite 為底（bslib 0.11.0 起才有），換成 KIT 的顏色；全文用圓體
-Chiron GoRound TC，程式碼用 JetBrains Mono。兩種字型都由瀏覽器向 Google Fonts
-按需下載（\code{local = FALSE}）：CJK 字型切成上百個 unicode-range 片段，
-避免伺服器啟動時抓下全部字檔。
+Chiron GoRound TC，程式碼用 JetBrains Mono。字型檔跟著主題一起來（\code{\link[=kit_fonts]{kit_fonts()}}）：
+app 從這台電腦的快取送出，頁面不用等 Google Fonts。
 }
 \details{
 通常不用自己呼叫：\code{\link[=kit_page]{kit_page()}} 已經用了它。

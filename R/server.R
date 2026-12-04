@@ -52,12 +52,17 @@ kit_ready_line <- function(missing, link = NULL) {
 #' @export
 kit_run_gate <- function(session, output, missing, link = function() NULL, button_id = "run",
                          output_id = "ready") {
+  # what is missing changes far less often than the inputs it reads: redraw the line, and enable
+  # or disable the button, only when it really changed
+  miss <- kit_keep_if_changed(missing)
   output[[output_id]] <- shiny::renderUI({
-    m <- missing()
+    m <- miss()
     kit_ready_line(m, if (length(m) > 0) link())
   })
+  blocked <- kit_keep_if_changed(shiny::reactive(length(miss()) > 0), initial = NA)
   shiny::observe({
-    shiny::updateActionButton(session, button_id, disabled = length(missing()) > 0)
+    b <- blocked()
+    if (!is.na(b)) shiny::updateActionButton(session, button_id, disabled = b)
   })
   invisible(NULL)
 }

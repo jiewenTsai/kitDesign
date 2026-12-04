@@ -7,9 +7,9 @@
 #' KIT's bslib theme
 #'
 #' Based on Bootswatch Brite (available from bslib 0.11.0), with KIT's colors; all text uses the
-#' rounded typeface Chiron GoRound TC, code uses JetBrains Mono. Both typefaces are downloaded by
-#' the browser from Google Fonts on demand (`local = FALSE`): CJK typefaces are split into hundreds
-#' of unicode-range pieces, so the server does not fetch every font file at startup.
+#' rounded typeface Chiron GoRound TC, code uses JetBrains Mono. The font files come with the theme
+#' ([kit_fonts()]): served by the app from a cache on this computer, so pages do not wait for
+#' Google Fonts.
 #'
 #' You usually do not need to call it yourself: [kit_page()] already uses it.
 #'
@@ -33,20 +33,12 @@ kit_theme <- function(brand = kit_current_brand()) {
   # Bootswatch Brite 從 bslib 0.11.0 起才有：太舊時先停下來，說怎麼修
   # 原文：bslib 版本太舊（ | ），這個 app 需要 0.11.0 以上。請在 R 執行 install.packages(\"bslib\")，再重新開啟。
   if (utils::packageVersion("bslib") < "0.11.0") stop("bslib \u7248\u672c\u592a\u820a\uff08", utils::packageVersion("bslib"), "\uff09\uff0c\u9019\u500b app \u9700\u8981 0.11.0 \u4ee5\u4e0a\u3002\u8acb\u5728 R \u57f7\u884c install.packages(\"bslib\")\uff0c\u518d\u91cd\u65b0\u958b\u555f\u3002", call. = FALSE)
-  # 未指定 wght 時只提供 400，需列出 CSS 用到的字重
-  kit_font <- bslib::font_collection(
-    bslib::font_google(
-      "Chiron GoRound TC", local = FALSE, wght = c(400, 500, 700, 900)
-    ),
-    "sans-serif"
-  )
-  # 程式碼與等寬字：JetBrains Mono（只有拉丁字母；中文註解退回 app 的中文字型）
-  code_font <- bslib::font_collection(
-    bslib::font_google("JetBrains Mono", local = FALSE, wght = c(400, 700)),
-    "Chiron GoRound TC", "Menlo", "Consolas", "monospace"
-  )
+  # The font files come from kit_fonts() (served from a cache on this computer); the theme names them
+  kit_font <- bslib::font_collection("Chiron GoRound TC", "sans-serif")
+  # Code: JetBrains Mono (Latin only; Chinese comments fall back to the app's typeface)
+  code_font <- bslib::font_collection("JetBrains Mono", "Chiron GoRound TC", "Menlo", "Consolas", "monospace")
 
-  bslib::bs_theme(
+  theme <- bslib::bs_theme(
     version = 5,
     bootswatch = "brite",
     # 品牌只從 kit_brand() 來：不讀工作目錄（或上層）的 _brand.yml
@@ -73,6 +65,7 @@ kit_theme <- function(brand = kit_current_brand()) {
     # 內文 1rem（Brite 預設 0.875rem）；html 的基準字級在 kit-brite.css 設成 17px
     "font-size-base" = "1rem"
   )
+  bslib::bs_bundle(theme, sass::sass_layer(html_deps = kit_fonts()))
 }
 
 #' KIT styles and browser-side scripts (an htmltools dependency)

@@ -59,3 +59,12 @@ test_that("chart colours are Okabe-Ito in order, with a neutral grey", {
   expect_null(names(kit_chart_colors(3)))
   expect_equal(kit_chart_neutral(), "#7F7F7F")
 })
+
+test_that("kit_static_table() escapes text and copes with no rows or one column", {
+  out <- html(kit_static_table(data.frame(a = c("<b>&", NA), n = 1:2)))
+  expect_match(out, "<td>&lt;b&gt;&amp;</td><td>1</td>", fixed = TRUE)
+  expect_match(out, "<tr><td></td><td>2</td></tr>", fixed = TRUE)
+  none <- html(kit_static_table(data.frame(a = character(0))))
+  expect_match(none, "<th>a</th>", fixed = TRUE)
+  expect_false(grepl("<td>", none, fixed = TRUE))
+})

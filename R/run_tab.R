@@ -148,7 +148,11 @@ kit_run_tab_server <- function(input, output, session, run_label, run, done = NU
   result <- shiny::reactiveVal(NULL)
   status <- shiny::reactiveVal(kit_status())
   if (!is.null(ready)) kit_run_gate(session, output, ready, link = ready_link)
-  if (!is.null(settings)) output$settings_line <- shiny::renderUI(kit_settings_line(settings()))
+  if (!is.null(settings)) {
+    # drawn again only when the line's text changes, not on every input it reads
+    settings_now <- kit_keep_if_changed(shiny::reactive(settings()))
+    output$settings_line <- shiny::renderUI(kit_settings_line(settings_now()))
+  }
 
   # 改了設定或資料：有結果時清掉，【要重新執行】
   if (!is.null(stale_on)) {

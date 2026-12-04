@@ -294,6 +294,17 @@ kit_brand_custom_files <- function(brand) {
 #' An id for the custom logo files (the htmlDependency name; different content gives a different id)
 #' @noRd
 kit_brand_id <- function(files) {
+  # the same files as last time (identical() compares the bytes quickly): reuse the id
+  if (identical(files, kit_brand_id_cache$files)) return(kit_brand_id_cache$id)
+  id <- kit_brand_id_compute(files)
+  kit_brand_id_cache$files <- files
+  kit_brand_id_cache$id <- id
+  id
+}
+
+kit_brand_id_cache <- new.env(parent = emptyenv())
+
+kit_brand_id_compute <- function(files) {
   bytes <- unlist(lapply(files, function(f) c(charToRaw(f$file), f$raw)))
   x <- as.numeric(bytes)
   h1 <- sum(x * seq_along(x)) %% 2147483647

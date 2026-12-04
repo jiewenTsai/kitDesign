@@ -8,7 +8,7 @@ kit_plotly_style(
   p,
   legend = c("auto", "bottom", "right", "keep"),
   colorscale = TRUE,
-  fonts = TRUE,
+  fonts = !shiny::isRunning(),
   filename = "kit-chart",
   font_size = 15,
   brand = kit_current_brand()
@@ -27,8 +27,10 @@ kit_plotly_style(
 
 \item{colorscale}{\code{TRUE}（預設）時熱圖類換成 \code{\link[=kit_chart_sequential]{kit_chart_sequential()}}；\code{FALSE} 時保留原來的色階。}
 
-\item{fonts}{\code{TRUE}（預設）時附上 Google Fonts 的圓體（\code{\link[=kit_plotly_fonts]{kit_plotly_fonts()}}），
-下載的單一 HTML 檔也是 app 的字型。}
+\item{fonts}{\code{TRUE} 時附上 Google Fonts 的圓體（\code{\link[=kit_plotly_fonts]{kit_plotly_fonts()}}），
+從圖存成的單一 HTML 檔也是 app 的字型。預設：在執行中的 Shiny app 外是 \code{TRUE}，在 app 裡是 \code{FALSE}：
+app 的頁面已經有這個字型，再附一次會讓每張圖都向 Google 拿一次。app 要把圖存成 HTML（下載）時，
+對那張圖呼叫 \code{\link[=kit_plotly_fonts]{kit_plotly_fonts()}}。}
 
 \item{filename}{工具列「下載 PNG」、「下載 SVG」的檔名（不含副檔名）。}
 

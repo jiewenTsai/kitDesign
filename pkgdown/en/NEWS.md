@@ -1,3 +1,41 @@
+# kitDesign 0.10.1 (2026-12-05)
+
+patch: performance. Pages open without waiting for Google Fonts, charts and tables are laid out again less often, and outputs are drawn again less often; nothing looks different and apps need no changes.
+
+## Fonts
+
+* New `kit_fonts()`: the app's typefaces (Chiron GoRound TC 400, 500, 700; JetBrains Mono 400, 700) are downloaded from
+  Google Fonts once into a cache on this computer (about 18 MB, in parallel, a few seconds) and then served by the app.
+  Pages open without waiting for Google, also offline; the browser still fetches only the pieces a page uses. When the
+  download fails the page links Google Fonts as before; `R CMD check` and tests never download;
+  `options(kitDesign.font_local = FALSE)` always links Google Fonts. (bslib's own local fonts copy every font file into
+  a new temporary folder each time a page is drawn, so they are not used.)
+* `kit_theme()` only names the typefaces; the font files come with the theme through `kit_fonts()`. Weight 900 is no
+  longer loaded (only the check marks used it; they show at 700).
+* The website (pkgdown) still has the browser fetch the fonts from Google, now in the same weights as the apps (400, 500, 700).
+* `kit_plotly_style()` no longer links Google Fonts again for every chart inside a running app (the page has them);
+  outside an app (saved as HTML) it does as before.
+
+## Fewer layouts and redraws
+
+* Opening a collapsible section makes charts and tables redraw at their new size only when it holds some; before, every
+  opening laid out every chart and table on the page twice. Opening, closing or widening the chat panel does so only
+  when the page actually moves aside.
+* Step cards (`kit_stepcards_server()`): only the step whose state changed is drawn again; before, any move redrew the
+  head and "still needed" of every step.
+* The settings line of a run tab (`kit_run_tab_server(settings = )`) and the ready line and main button
+  (`kit_run_gate()`): drawn again, and the button updated, only when their content really changed.
+* `kit_safe_markdown()`: the same text is converted once (a conversation is drawn again as a whole when a turn ends;
+  before, every turn was converted again).
+* Custom brand logos: the id of the same files is worked out once.
+
+## Tables and saving
+
+* `kit_static_table()`: the table body is built a column at a time as text, not one tag per cell; 2,000 rows
+  take 0.01 s instead of about 1.7 s, with the same output.
+* Variable names when saving to .sav (`_2`, `_3` for same-named columns): looked up in a table; 3,000
+  same-named columns take 0.02 s instead of about 4 minutes, with the same names.
+
 # kitDesign 0.10.0 (2026-12-05)
 
 minor: a chat side panel (moved over from treehouse: only the look and the browser side; talking to the model stays in the app); purely additive, apps need no changes, and existing components look and behave exactly as before.

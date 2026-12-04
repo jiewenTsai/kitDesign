@@ -100,18 +100,25 @@ kit_stepcards_server <- function(id, titles, summaries = list(), checks = list()
     }
 
     lapply(seq_len(n), function(k) {
-      output[[paste0("head", k)]] <- shiny::renderUI({
+      # Each step is drawn again only when its own state changes, not whenever any step moves
+      # (every redraw makes the browser report the visibility of every output on the page).
+      head_state <- kit_keep_if_changed(shiny::reactive({
         d <- done()
         state <- if (open() == k) "current" else if (d[k]) "done" else "locked"
-        # 「改」：做完、而且前面的都做完了
-        can_edit <- state == "done" && all(d[seq_len(k - 1)])
-        summary <- if (state == "done" && length(summaries) >= k) value_of(summaries[[k]])
-        kit_step_head(k, titles[[k]], state, summary = summary,
-                      edit_id = if (can_edit) ns(paste0("edit", k)), title_id = ns(paste0("title", k)))
+        # "edit": done, and every step before it is done
+        list(state = state, can_edit = state == "done" && all(d[seq_len(k - 1)]))
+      }))
+      step_problems <- kit_keep_if_changed(shiny::reactive(problems()[[k]]))
+      output[[paste0("head", k)]] <- shiny::renderUI({
+        st <- head_state()
+        shiny::req(st)
+        summary <- if (st$state == "done" && length(summaries) >= k) value_of(summaries[[k]])
+        kit_step_head(k, titles[[k]], st$state, summary = summary,
+                      edit_id = if (st$can_edit) ns(paste0("edit", k)), title_id = ns(paste0("title", k)))
       })
       output[[paste0("problems", k)]] <- shiny::renderUI({
-        # 原文：還差：
-        kit_problems(problems()[[k]], head = "\u9084\u5dee\uff1a")
+        # "still needed:"
+        kit_problems(step_problems(), head = "\u9084\u5dee\uff1a")
       })
       shiny::observeEvent(input[[paste0("ok", k)]], {
         check <- if (length(checks) >= k) checks[[k]]

@@ -8,7 +8,7 @@ kit_plotly_style(
   p,
   legend = c("auto", "bottom", "right", "keep"),
   colorscale = TRUE,
-  fonts = TRUE,
+  fonts = !shiny::isRunning(),
   filename = "kit-chart",
   font_size = 15,
   brand = kit_current_brand()
@@ -31,8 +31,11 @@ moves below, and returns to the right when the chart gets wider (decided in the 
 \item{colorscale}{When \code{TRUE} (default), heatmap-type traces switch to \code{\link[=kit_chart_sequential]{kit_chart_sequential()}};
 when \code{FALSE}, the original color scale is kept.}
 
-\item{fonts}{When \code{TRUE} (default), attaches the rounded typeface from Google Fonts
-(\code{\link[=kit_plotly_fonts]{kit_plotly_fonts()}}), so a downloaded single HTML file also uses the app's typeface.}
+\item{fonts}{When \code{TRUE}, attaches the rounded typeface from Google Fonts
+(\code{\link[=kit_plotly_fonts]{kit_plotly_fonts()}}), so a single HTML file saved from the chart also uses the app's
+typeface. The default is \code{TRUE} outside a running Shiny app and \code{FALSE} inside one: the app's
+page already has the typeface, and linking it again would make every chart fetch it from
+Google. For a chart an app saves as HTML (a download handler), call \code{\link[=kit_plotly_fonts]{kit_plotly_fonts()}} on it.}
 
 \item{filename}{The file name (without extension) for the toolbar's "download PNG" and
 "download SVG".}

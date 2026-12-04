@@ -26,18 +26,22 @@
   // 1. 收合區塊（所有的 <details>：kit_detail()、kit_advanced()、用 R 怎麼做…）
   //    toggle 不會往上傳，所以在 document 用 capture 接。打開時：
   //    a. 'shown'：Shiny 重新算裡面 output 看不看得到，收起來時暫停的 output 這時才畫；
-  //    b. 下一個畫面（版面排好以後）發一次 window resize：htmlwidgets（plotly、DT、visNetwork）
-  //       照新的大小重畫。收起來時已經畫過的圖（量到 0 寬或很窄）不會一直是細細一條。
-  //       300ms 後再發一次，接住打開以後才從伺服器回來的 output。
+  //    b. 裡面有圖或表（htmlwidgets：plotly、DT、visNetwork）時，下一個畫面（版面排好以後）發一次
+  //       window resize，讓它們照新的大小重畫：收起來時已經畫過的圖（量到 0 寬）不會一直是細細一條。
+  //       裡面沒有圖或表就不發：window resize 會讓整頁每一張圖、每一個表都重新排版，圖多的頁面會頓一下。
+  //       300ms 後只在多了新的圖或表時再發一次（打開以後才從伺服器回來的 output）。
+  var WIDGETS = '.html-widget, .js-plotly-plot, .shiny-plot-output';
   function resizeWidgets() { window.dispatchEvent(new Event('resize')); }
+  function countWidgets(el) { return el && el.querySelectorAll ? el.querySelectorAll(WIDGETS).length : 0; }
+  var raf = window.requestAnimationFrame || function(f) { return setTimeout(f, 16); };
   document.addEventListener('toggle', function(e) {
     var d = e.target;
     if (!d || d.tagName !== 'DETAILS' || !$) return;
     $(d).trigger(d.open ? 'shown' : 'hidden');
     if (!d.open) return;
-    var raf = window.requestAnimationFrame || function(f) { return setTimeout(f, 16); };
-    raf(resizeWidgets);
-    setTimeout(resizeWidgets, 300);
+    var n = countWidgets(d);
+    if (n > 0) raf(resizeWidgets);
+    setTimeout(function() { if (d.open && countWidgets(d) > n) resizeWidgets(); }, 300);
   }, true);
 
   function cssEscape(s) {
@@ -240,9 +244,16 @@
     var s = document.getElementById(id + '_scroll');
     if (s) s.scrollTop = s.scrollHeight;
   }
+  // 側欄開關、加寬：寬螢幕時頁面讓出位置，內容變窄，圖和表要照新的寬度重畫；
+  // 窄螢幕時側欄蓋在頁面上，內容寬度沒變，不必讓整頁重新排版
+  function pagePad() { var cs = getComputedStyle(document.body); return cs.paddingLeft + '|' + cs.paddingRight; }
+  function resizeIfMoved(before) {
+    if (pagePad() !== before && countWidgets(document.body) > 0) setTimeout(resizeWidgets, 60);
+  }
   function chatToggle(id, open, quiet) {
     var p = chatPanel(id);
     if (!p) return;
+    var before = pagePad();
     if (open === undefined || open === null) open = !p.classList.contains('kit-chat-is-open');
     open = !!open;
     p.classList.toggle('kit-chat-is-open', open);
@@ -262,17 +273,18 @@
     } else if (f && !quiet) {
       f.focus();
     }
-    setTimeout(resizeWidgets, 60);
+    resizeIfMoved(before);
   }
   function chatWide(id, wide) {
     var p = chatPanel(id);
     if (!p) return;
     if (wide === undefined || wide === null) wide = !p.classList.contains('kit-chat-is-wide');
     wide = !!wide;
+    var before = pagePad();
     p.classList.toggle('kit-chat-is-wide', wide);
     document.body.classList.toggle('kit-chat-wide', wide);
     chatStore('kitChat:' + id + ':wide', wide ? '1' : '0');
-    setTimeout(resizeWidgets, 60);
+    resizeIfMoved(before);
   }
   // 送出：文字跟著這一下一起送，還在打的字不會掉；清空由伺服器決定（kit_chat_clear()）
   function chatSend(id) {

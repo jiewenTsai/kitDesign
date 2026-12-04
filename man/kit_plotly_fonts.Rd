@@ -22,7 +22,7 @@ in the app's typeface; without a network connection they fall back to the system
 The \verb{<link>} carries \code{data-external="1"}: when \code{saveWidget(selfcontained = TRUE)} bundles the
 file with pandoc, the font files are not embedded in the HTML (a Chinese typeface is split into
 hundreds of files, so embedding them would make the file very large).
-\code{\link[=kit_plotly_style]{kit_plotly_style()}} already calls it by default (\code{fonts = TRUE}); attaching it twice to the
+\code{\link[=kit_plotly_style]{kit_plotly_style()}} calls it outside a running Shiny app (\code{fonts}); attaching it twice to the
 same chart is the same as attaching it once.
 }
 \examples{

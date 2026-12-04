@@ -119,14 +119,21 @@ kit_static_table <- function(df, class = "table table-sm table-striped") {
     }
   }
   cells <- kit_display_df(df)
+  # The body is built a column at a time as text, not as one tag per cell:
+  # 2,000 rows take milliseconds instead of seconds.
+  rows <- if (nrow(cells) == 0L) character(0) else {
+    td <- lapply(cells, function(v) {
+      v <- htmltools::htmlEscape(v)
+      v[is.na(v)] <- ""
+      paste0("<td>", v, "</td>")
+    })
+    if (!length(td)) rep("<tr></tr>", nrow(cells))
+    else do.call(paste0, c(list("<tr>"), unname(td), list("</tr>")))
+  }
   shiny::tags$table(
     class = class,
     shiny::tags$thead(shiny::tags$tr(lapply(names(cells), shiny::tags$th))),
-    shiny::tags$tbody(lapply(seq_len(nrow(cells)), function(i) {
-      shiny::tags$tr(lapply(cells[i, , drop = TRUE], function(v) {
-        shiny::tags$td(if (is.na(v)) "" else v)
-      }))
-    }))
+    shiny::tags$tbody(shiny::HTML(paste(rows, collapse = "\n")))
   )
 }
 

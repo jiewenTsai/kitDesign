@@ -406,6 +406,25 @@ kit_safe_markdown <- function(text) {
   if (!requireNamespace("commonmark", quietly = TRUE)) {
     return(shiny::tags$div(class = "kit-md-plain", text))
   }
+  # A conversation is drawn again as a whole when a turn ends: the same texts come back each time,
+  # so the last few hundred are kept.
+  hit <- match(text, kit_md_cache$keys)
+  if (!is.na(hit)) return(kit_md_cache$values[[hit]])
+  out <- kit_safe_markdown_render(text)
+  if (length(kit_md_cache$keys) >= 300L) {
+    kit_md_cache$keys <- kit_md_cache$keys[-(1:100)]
+    kit_md_cache$values <- kit_md_cache$values[-(1:100)]
+  }
+  kit_md_cache$keys <- c(kit_md_cache$keys, text)
+  kit_md_cache$values <- c(kit_md_cache$values, list(out))
+  out
+}
+
+kit_md_cache <- new.env(parent = emptyenv())
+kit_md_cache$keys <- character(0)
+kit_md_cache$values <- list()
+
+kit_safe_markdown_render <- function(text) {
   pm <- kit_math_protect(text)
   lines <- strsplit(pm$text, "\n", fixed = TRUE)[[1]]
   fence <- FALSE

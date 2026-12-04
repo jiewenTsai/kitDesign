@@ -21,7 +21,7 @@ kit_plotly_fonts(p)
 \details{
 \verb{<link>} 帶 \code{data-external="1"}：\code{saveWidget(selfcontained = TRUE)} 用 pandoc 打包時不把
 字型檔塞進 HTML（中文字型切成上百個檔，塞進去檔案會很大）。
-\code{\link[=kit_plotly_style]{kit_plotly_style()}} 預設（\code{fonts = TRUE}）已經呼叫它；同一張圖附兩次和附一次一樣。
+\code{\link[=kit_plotly_style]{kit_plotly_style()}} 在執行中的 Shiny app 外會呼叫它（\code{fonts}）；同一張圖附兩次和附一次一樣。
 }
 \examples{
 if (requireNamespace("plotly", quietly = TRUE)) {

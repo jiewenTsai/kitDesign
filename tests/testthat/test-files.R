@@ -34,3 +34,11 @@ test_that("kit_gz_path() copies a non-.gz path to a .csv.gz temp file", {
   expect_true(file.exists(g))
   expect_identical(kit_gz_path("x.csv.gz"), "x.csv.gz")
 })
+
+test_that("kit_sav_safe_names() renames many same-named columns quickly and skips names in use", {
+  out <- kit_sav_safe_names(c("a", "A_2", "a", "a_3", "a"))
+  expect_equal(out, c("a", "A_2", "a_4", "a_3", "a_5"))
+  many <- kit_sav_safe_names(rep("item", 3000))
+  expect_false(anyDuplicated(toupper(many)) > 0)
+  expect_equal(many[c(1, 2, 3000)], c("item", "item_2", "item_3000"))
+})

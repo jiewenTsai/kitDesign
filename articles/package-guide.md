@@ -263,6 +263,41 @@ file.
 - When you change a workflow, run it end to end at least once with real
   data (don’t rely on unit tests alone).
 
+### 6. Stay quiet when nothing happens
+
+Apps are often left open with nobody using them; an app that checks its
+state every few seconds can use a large part of a CPU while idle.
+kitDesign has helpers for this:
+
+- **Periodic jobs use `kit_every(ms, fn)`**
+  ([`shiny::observe()`](https://rdrr.io/pkg/shiny/man/observe.html) +
+  [`invalidateLater()`](https://rdrr.io/pkg/shiny/man/invalidateLater.html)),
+  never
+  [`later::later()`](https://later.r-lib.org/reference/later.html):
+  while a later job is pending, Shiny reads its delay in seconds as
+  milliseconds and wakes every few milliseconds, so the whole app stays
+  busy.
+- **Wrap a polled state in
+  [`kit_keep_if_changed()`](https://jiewentsai.github.io/kitDesign/reference/kit_keep_if_changed.md)
+  before drawing it**: each
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) redraw
+  makes the browser send back whether every output on the page is
+  visible, which wakes a chain of reactives. Don’t redraw when the value
+  did not change.
+- **Slow down in hidden tabs**: `invalidateLater(kit_tick_ms(2000))`
+  waits 30 seconds while the tab is hidden and refreshes at once when it
+  comes back.
+- **Files read again and again go through
+  [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/reference/kit_file_cache.md)**:
+  not read again until their size or modification time changes.
+- Compare two texts with
+  [`kit_line_diff()`](https://jiewentsai.github.io/kitDesign/reference/kit_line_diff.md)
+  (much faster with diffobj installed) and show them with
+  [`kit_diff_ui()`](https://jiewentsai.github.io/kitDesign/reference/kit_diff_ui.md).
+- Check: leave the app open and do nothing; R’s CPU time
+  ([`proc.time()`](https://rdrr.io/r/base/proc.time.html)) should barely
+  move in a minute.
+
 ------------------------------------------------------------------------
 
 ## 4. Statistical packages

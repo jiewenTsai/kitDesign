@@ -1,5 +1,84 @@
 # Changelog
 
+## kitDesign 0.9.0 (2026-12-05)
+
+minor: server helpers that keep an app quiet when idle, plus a line diff
+and a notice with an action (moved over from treehouse); purely
+additive, apps need no changes, and existing components look and behave
+exactly as before.
+
+### Server helpers
+
+- `kit_keep_if_changed(r, initial)`: follows `r()` but passes a value on
+  only when it really changed; wrap a polled state in it before drawing,
+  so nothing is redrawn when the value did not change (each
+  [`renderUI()`](https://rdrr.io/pkg/shiny/man/renderUI.html) redraw
+  makes the browser send back whether every output is visible).
+- `kit_every(ms, fn, session, on_error)`: runs `fn()` every `ms`
+  milliseconds on Shiny’s own timer
+  ([`observe()`](https://rdrr.io/pkg/shiny/man/observe.html) +
+  [`invalidateLater()`](https://rdrr.io/pkg/shiny/man/invalidateLater.html)),
+  not [`later::later()`](https://later.r-lib.org/reference/later.html)
+  (Shiny reads its seconds as milliseconds and the app stays busy).
+  `session = NULL` makes one job for the whole app that runs with no
+  browser open; an error in `fn()` goes to `on_error` and the job keeps
+  going; the returned observer can be `$destroy()`ed.
+- `kit_tick_ms(ms, hidden_ms = 30000)`: `ms` while the tab is in front,
+  at least `hidden_ms` while it is hidden; works inside modules.
+  `kit.js` sends a new input, `kit_visible` (on connect and whenever the
+  tab is shown or hidden).
+- `kit_file_cache(fun, default)`: wraps a file reader so a file is not
+  read again while its size and modification time (to the microsecond)
+  stay the same.
+
+### Components
+
+- `kit_line_diff(old, new, context = 2)`: a line diff of two texts; each
+  line starts with `+`, `-`, a space or `@` (a left-out run). With
+  diffobj installed (Suggests) it uses diffobj’s compiled comparison,
+  which is fast; without it, a base-R one.
+- `kit_diff_ui(diff, title, label, action, open, empty)`: a collapsible
+  row with the file name, lines added and removed and a small button on
+  the right; opened, it shows the coloured diff (added green, removed
+  red, left-out grey) with the marks kept at the start of each line, so
+  the kinds can be told apart without colour. Pressing the button does
+  not open or close the row.
+- `kit_notice(title, ..., action, note, warn = TRUE)`: a notice with an
+  action: what was found (bold), the details, the button that fixes it
+  and what pressing it will do. Unlike
+  [`kit_callout()`](https://jiewentsai.github.io/kitDesign/reference/kit_callout.md),
+  the button goes inside the box, because it fixes what the box reports.
+- New CSS classes: `.kit-notice`, `.kit-notice-title`,
+  `.kit-notice-action`, `.kit-notice-note`; `.kit-diff`,
+  `.kit-diff-label`, `.kit-diff-count`, `.kit-diff-n-add`,
+  `.kit-diff-n-del`, `.kit-diff-action`, `.kit-diff-body`,
+  `.kit-diff-add`, `.kit-diff-del`, `.kit-diff-gap`, `.kit-diff-ctx`.
+
+### Docs
+
+- The package development guide has a new section, “Stay quiet when
+  nothing happens”: when to use these helpers and how to check an app’s
+  CPU while idle.
+
+## kitDesign 0.8.0 (2026-11-04)
+
+- The KIT validation standard: `inst/validation/criteria.md` (bounded
+  checks by output and error type, a fixed quantity per layer,
+  acceptance criteria before generation, a regression test for every
+  fault, mutation testing, four metrics). Every KIT package keeps a
+  report in `inst/validation/validation.md`.
+- [`kit_validation()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md)
+  opens a package’s report (or the standard);
+  [`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md)
+  gives its GitHub address;
+  [`use_kit_validation()`](https://jiewentsai.github.io/kitDesign/reference/use_kit_validation.md)
+  adds the report template to a new package.
+- `kit_page(validation = TRUE)` (and
+  [`kit_header()`](https://jiewentsai.github.io/kitDesign/reference/kit_header.md),
+  [`kit_app_meta()`](https://jiewentsai.github.io/kitDesign/reference/kit_app_meta.md))
+  end the version line with a link “驗證報告” (“validation report”) to
+  the app’s report.
+
 ## kitDesign 0.7.1 (2026-11-02)
 
 patch: the order and format of the header’s version line.

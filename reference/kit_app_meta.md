@@ -14,7 +14,8 @@ kit_app_meta(
   date = NULL,
   extra = NULL,
   show_kitdesign = FALSE,
-  package = NULL
+  package = NULL,
+  validation = FALSE
 )
 ```
 
@@ -44,6 +45,13 @@ kit_app_meta(
 
   The app's package name, written before the version ("kitJoin v0.6.0");
   `NULL` writes no name.
+
+- validation:
+
+  Whether to add a link "驗證報告" to the package's validation report
+  after the date
+  ([`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md));
+  needs `package`.
 
 ## Value
 

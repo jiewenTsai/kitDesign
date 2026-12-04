@@ -44,17 +44,22 @@
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_details_row.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_dg_table.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_diagram.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_diff_ui.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_dims.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_done_status.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_download_button.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_dt.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_error_status.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_every.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_file_cache.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_files.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_flow_tabs.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_gallery.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_header.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_is_cloud.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_is_user_error.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_keep_if_changed.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_line_diff.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_logo_dependency.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_logo_file.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_logo_uri.html</loc></url>
@@ -63,6 +68,7 @@
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_need_files.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_new_app.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_next_step.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_notice.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_notify.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_num.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_open_details.html</loc></url>
@@ -96,9 +102,12 @@
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_table_scroll.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_test_download.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_theme.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_tick_ms.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_unload_guard.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_validation.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_versions.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/kit_watch_tab_states.html</loc></url>
 <url><loc>https://jiewentsai.github.io/kitDesign/reference/use_kit.html</loc></url>
+<url><loc>https://jiewentsai.github.io/kitDesign/reference/use_kit_validation.html</loc></url>
 </urlset>
 

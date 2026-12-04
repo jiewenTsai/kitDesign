@@ -23,7 +23,8 @@ kit_page(
   window_title = title,
   show_kitdesign = FALSE,
   brand = kit_current_brand(),
-  package = NULL
+  package = NULL,
+  validation = FALSE
 )
 ```
 
@@ -90,6 +91,13 @@ kit_page(
   "kitJoin v0.6.0 · 2026-10-31". Anyone reporting a problem can see at
   once which app and which version. `NULL` (the default) writes no name,
   as before.
+
+- validation:
+
+  Whether the version line ends with a link "驗證報告" to the app's
+  validation report on GitHub
+  ([`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md));
+  needs `package`.
 
 ## Value
 

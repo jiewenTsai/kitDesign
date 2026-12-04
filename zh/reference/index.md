@@ -319,6 +319,43 @@
   [`kit_code_panel_server()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_code_panel_ui.md)
   : 「用 R 怎麼做」模組（CodePanel）
 
+## 驗證報告（Validation）
+
+KIT 驗證標準與每個套件的驗證報告。
+
+- [`kit_validation()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_validation.md)
+  [`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_validation.md)
+  : KIT 套件的驗證報告
+- [`use_kit_validation()`](https://jiewentsai.github.io/kitDesign/zh/reference/use_kit_validation.md)
+  : 替套件加上驗證報告範本
+
+## 有動作的提示框（Notice）
+
+找到一個可以一鍵修好的問題：按鈕放在框裡。
+
+- [`kit_notice()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_notice.md)
+  : 有動作的提示框（Notice）
+
+## 逐行差異（Diff）
+
+- [`kit_line_diff()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_line_diff.md)
+  : 兩份文字的逐行差異
+- [`kit_diff_ui()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_diff_ui.md)
+  : 可收合的逐行差異
+
+## 閒著時不忙
+
+定時工作、值變了才重畫、分頁在後面時放慢、檔案沒變就不重讀。
+
+- [`kit_every()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_every.md)
+  : 用 Shiny 自己的計時器，每隔一段時間跑一次工作
+- [`kit_keep_if_changed()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_keep_if_changed.md)
+  : 值變了才變的 reactive 值
+- [`kit_tick_ms()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_tick_ms.md)
+  : 分頁在後面時等久一點
+- [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_file_cache.md)
+  : 檔案變了才重讀
+
 ## 頁面行為
 
 捲到結果、打開收合、離開前提醒。

@@ -38,7 +38,3 @@ Useful links:
 ## Author
 
 **Maintainer**: Jie-Wen Tsai <tsai.jiewen@gmail.com>
-
-Authors:
-
-- Jie-Wen Tsai <tsai.jiewen@gmail.com>

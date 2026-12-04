@@ -333,6 +333,44 @@ Stateful components: `*_ui(id)` + `*_server(id)`, one line per page.
   [`kit_code_panel_server()`](https://jiewentsai.github.io/kitDesign/reference/kit_code_panel_ui.md)
   : "How to do it in R" module (code panel)
 
+## Validation report (Validation)
+
+The KIT validation standard and each package’s validation report.
+
+- [`kit_validation()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md)
+  [`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md)
+  : Validation report of a KIT package
+- [`use_kit_validation()`](https://jiewentsai.github.io/kitDesign/reference/use_kit_validation.md)
+  : Add the validation report template to a package
+
+## Notice with an action (Notice)
+
+A problem the user can fix in one step; the button goes inside the box.
+
+- [`kit_notice()`](https://jiewentsai.github.io/kitDesign/reference/kit_notice.md)
+  : Notice with an action
+
+## Line diff (Diff)
+
+- [`kit_line_diff()`](https://jiewentsai.github.io/kitDesign/reference/kit_line_diff.md)
+  : Line diff of two texts
+- [`kit_diff_ui()`](https://jiewentsai.github.io/kitDesign/reference/kit_diff_ui.md)
+  : Collapsible view of a line diff
+
+## Quiet when idle
+
+Periodic jobs, redraw only on change, slower timers in hidden tabs,
+files read only when they change.
+
+- [`kit_every()`](https://jiewentsai.github.io/kitDesign/reference/kit_every.md)
+  : Run a job every few milliseconds on Shiny's own timer
+- [`kit_keep_if_changed()`](https://jiewentsai.github.io/kitDesign/reference/kit_keep_if_changed.md)
+  : A reactive value that changes only when its value does
+- [`kit_tick_ms()`](https://jiewentsai.github.io/kitDesign/reference/kit_tick_ms.md)
+  : Wait longer while the browser tab is hidden
+- [`kit_file_cache()`](https://jiewentsai.github.io/kitDesign/reference/kit_file_cache.md)
+  : Read a file again only when it changes
+
 ## Page behavior
 
 Scroll to the result, open collapsed sections, warn before leaving.

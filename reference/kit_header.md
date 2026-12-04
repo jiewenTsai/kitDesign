@@ -20,7 +20,8 @@ kit_header(
   logo = TRUE,
   show_kitdesign = FALSE,
   brand = kit_current_brand(),
-  package = NULL
+  package = NULL,
+  validation = FALSE
 )
 ```
 
@@ -80,6 +81,13 @@ kit_header(
   once which app and which version. `NULL` (the default) writes no name,
   as before.
 
+- validation:
+
+  Whether the version line ends with a link "驗證報告" to the app's
+  validation report on GitHub
+  ([`kit_validation_url()`](https://jiewentsai.github.io/kitDesign/reference/kit_validation.md));
+  needs `package`.
+
 ## Value
 
 `<div class="kit-header mb-4">`.
@@ -99,7 +107,7 @@ kit_header("KIT 資料串接工具", "臺灣幼兒發展調查資料庫", taglin
            version = "0.6.0", date = "2026-10-31", package = "kitJoin")
 #> <div class="kit-header mb-4">
 #>   <div class="kit-header-row">
-#>     <img src="kitDesign-logo-0.7.1/kit-logo.svg" alt="KIT 標誌" class="kit-header-logo"/>
+#>     <img src="kitDesign-logo-0.9.0/kit-logo.svg" alt="KIT 標誌" class="kit-header-logo"/>
 #>     <div>
 #>       <h1>KIT 資料串接工具</h1>
 #>       <p>

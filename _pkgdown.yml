@@ -234,6 +234,11 @@ reference:
       - kit_stepcards_ui
       - kit_run_gate_ui
       - kit_code_panel_ui
+  - title: 驗證報告（Validation）
+    desc: KIT 驗證標準與每個套件的驗證報告。
+    contents:
+      - kit_validation
+      - use_kit_validation
   - title: 有動作的提示框（Notice）
     desc: 找到一個可以一鍵修好的問題：按鈕放在框裡。
     contents:

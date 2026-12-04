@@ -235,6 +235,11 @@ reference:
       - kit_stepcards_ui
       - kit_run_gate_ui
       - kit_code_panel_ui
+  - title: Validation report (Validation)
+    desc: The KIT validation standard and each package's validation report.
+    contents:
+      - kit_validation
+      - use_kit_validation
   - title: Notice with an action (Notice)
     desc: A problem the user can fix in one step; the button goes inside the box.
     contents:

@@ -158,6 +158,7 @@ reference:
   - title: Download button (DownloadButton)
     contents:
       - kit_download_button
+      - kit_download_writer
       - kit_test_download
   - title: File helpers
     desc: Encoding, SPSS variable names, compressed file paths, opening the browser.
@@ -189,6 +190,7 @@ reference:
     contents:
       - kit_details_row
       - kit_detail
+      - kit_lazy_detail
       - kit_advanced
       - kit_settings_line
   - title: How to do it in R (CodePanel)
@@ -256,6 +258,17 @@ reference:
       - kit_keep_if_changed
       - kit_tick_ms
       - kit_file_cache
+  - title: Compute once
+    desc: The result is computed only by the run button; slow parts are computed when opened and kept; count calls in tests.
+    contents:
+      - kit_memo
+      - kit_count_calls
+  - title: Developer tools
+    desc: Seconds and peak memory per step, before and after; update only some packages in the cloud manifest.
+    contents:
+      - kit_bench
+      - kit_bench_compare
+      - kit_manifest_update
   - title: Chat panel
     desc: A side panel for talking to a model, the blocks of a turn, a summary card and meters; talking to the model stays in the app.
     contents:

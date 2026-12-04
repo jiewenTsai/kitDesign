@@ -24,6 +24,7 @@
 .kit-details > .kit-detail { min-width: 0; max-width: 100%; }
 .kit-details > .shiny-html-output > .kit-detail { min-width: 0; max-width: 100%; }
 .kit-detail-body { min-width: 0; }
+.kit-lazy-wait { color: var(--bs-secondary-color, #6c757d); font-size: .875rem; margin: .25rem 0; }
 
 /* 收起來的 <details>：裡面的東西不排版（display: none）。新的瀏覽器收起來時只是看不到，
    裡面的元素還有寬高；Shiny 就以為圖看得到，在 76px 寬的看不見的框裡畫 plotly

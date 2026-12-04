@@ -43,6 +43,12 @@ Put it inside \code{renderUI()}: it is registered again on each redraw, the URL 
 you never get a stale file.
 }
 \details{
+Memory: the session keeps \code{content} until it ends or the button is registered again, and
+\code{content} keeps every object it can see. A \code{content} written inside \code{renderUI()} next to a
+large table it uses keeps that table, even after the result is cleared (in kitJoin this kept
+about 800 MB). Give it a reactive and read it on click instead: \code{\link[=kit_download_writer]{kit_download_writer()}} does
+that.
+
 The file is written only when the user clicks download (\code{content(file)}, which can read
 reactives). If writing fails: the error goes to the log ("\if{html}{\out{<app>}} 下載失敗（檔名）：…", "\if{html}{\out{<app>}}
 download failed (file name): …"), this session shows a red notification (which does not
@@ -61,13 +67,14 @@ extension based on MIME type don't add an extra one.
 \examples{
 if (interactive()) {
   server <- function(input, output, session) {
+    data <- shiny::reactive(mtcars)
     output$dl_ui <- shiny::renderUI(kit_download_button(
       session, "dl", "下載 CSV", "第一波 資料.csv",   # "Download CSV", "Wave 1 data.csv"
-      function(file) utils::write.csv(mtcars, file)
+      kit_download_writer(data, function(df, file) utils::write.csv(df, file))
     ))
   }
 }
 }
 \seealso{
-\code{\link[=kit_test_download]{kit_test_download()}} (for tests)
+\code{\link[=kit_download_writer]{kit_download_writer()}} (read the data on click), \code{\link[=kit_test_download]{kit_test_download()}} (for tests)
 }

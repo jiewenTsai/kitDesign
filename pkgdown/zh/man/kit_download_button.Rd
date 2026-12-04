@@ -38,6 +38,10 @@ app 在 \code{.onLoad()} 設定一次。}
 外觀和 \code{\link[shiny:downloadButton]{shiny::downloadButton()}} 一樣，但中文檔名在每個瀏覽器都存得對：網址最後一段、
 \code{Content-Disposition} 標頭（\code{filename} 與 \verb{filename*}）、\verb{<a download>} 都是同一個檔名。
 放在 \code{renderUI()} 裡：重畫時重新註冊，網址跟著換，不會拿到舊檔。
+
+記憶體：session 會留著 \code{content}，直到結束或按鈕重新註冊；\code{content} 留著它看得到的每一個物件。
+在 \code{renderUI()} 裡寫的 \code{content} 如果用到旁邊的大表，結果清掉以後那張表還在（kitJoin 因此多留了約 800 MB）。
+改成給它一個 reactive、按下載時才讀：\code{\link[=kit_download_writer]{kit_download_writer()}} 就是這樣做。
 }
 \details{
 檔案在按下載時才寫（\code{content(file)}，可以讀 reactive）。寫檔出錯時：錯誤寫進 log
@@ -50,13 +54,14 @@ app 在 \code{.onLoad()} 設定一次。}
 \examples{
 if (interactive()) {
   server <- function(input, output, session) {
+    data <- shiny::reactive(mtcars)
     output$dl_ui <- shiny::renderUI(kit_download_button(
       session, "dl", "下載 CSV", "第一波 資料.csv",
-      function(file) utils::write.csv(mtcars, file)
+      kit_download_writer(data, function(df, file) utils::write.csv(df, file))
     ))
   }
 }
 }
 \seealso{
-\code{\link[=kit_test_download]{kit_test_download()}}（測試用）
+\code{\link[=kit_download_writer]{kit_download_writer()}}（按下載時才讀資料）、\code{\link[=kit_test_download]{kit_test_download()}}（測試用）
 }

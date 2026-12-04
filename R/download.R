@@ -20,6 +20,12 @@
 #' Put it inside `renderUI()`: it is registered again on each redraw, the URL changes with it, and
 #' you never get a stale file.
 #'
+#' Memory: the session keeps `content` until it ends or the button is registered again, and
+#' `content` keeps every object it can see. A `content` written inside `renderUI()` next to a
+#' large table it uses keeps that table, even after the result is cleared (in kitJoin this kept
+#' about 800 MB). Give it a reactive and read it on click instead: [kit_download_writer()] does
+#' that.
+#'
 #' The file is written only when the user clicks download (`content(file)`, which can read
 #' reactives). If writing fails: the error goes to the log ("<app> 下載失敗（檔名）：…", "<app>
 #' download failed (file name): …"), this session shows a red notification (which does not
@@ -47,13 +53,14 @@
 #' @return `<button type="button" class="btn btn-default kit-download" data-kit-href="網址"
 #'   data-kit-download="檔名">` (`data-kit-href` is the download URL, `data-kit-download` the file
 #'   name).
-#' @seealso [kit_test_download()] (for tests)
+#' @seealso [kit_download_writer()] (read the data on click), [kit_test_download()] (for tests)
 #' @examples
 #' if (interactive()) {
 #'   server <- function(input, output, session) {
+#'     data <- shiny::reactive(mtcars)
 #'     output$dl_ui <- shiny::renderUI(kit_download_button(
 #'       session, "dl", "下載 CSV", "第一波 資料.csv",   # "Download CSV", "Wave 1 data.csv"
-#'       function(file) utils::write.csv(mtcars, file)
+#'       kit_download_writer(data, function(df, file) utils::write.csv(df, file))
 #'     ))
 #'   }
 #' }
@@ -70,6 +77,42 @@ kit_download_button <- function(session, id, label, filename, content, class = N
     shiny::icon("download"),
     label
   )
+}
+
+#' Write a download from a reactive, read on click
+#'
+#' Makes the `content` of [kit_download_button()] from a reactive and a writer. The data are read
+#' with `shiny::isolate(data())` when the user clicks download, so the button keeps only the
+#' reactive and the writer, not the data. A `content` written inside `renderUI()` next to a large
+#' table keeps that table for as long as the session lives; this does not.
+#'
+#' When `data()` is `NULL` (the result was cleared), the download fails with `empty`, shown to the
+#' user as written ([kit_abort()]).
+#'
+#' @param data A reactive (or any function with no arguments) that gives the data.
+#' @param writer `function(df, file)`: writes `df` to `file`.
+#' @param empty The message when `data()` is `NULL`. The default is "結果已清除，請重新執行。"
+#'   ("The result was cleared; run again.").
+#' @return `function(file)`, for `content` of [kit_download_button()].
+#' @seealso [kit_download_button()]
+#' @examples
+#' session <- shiny::MockShinySession$new()
+#' data <- shiny::reactiveVal(data.frame(x = 1:3))
+#' b <- kit_download_button(session, "dl", "CSV", "a.csv",
+#'                          kit_download_writer(data, function(df, file) utils::write.csv(df, file)))
+#' readLines(kit_test_download(session, "dl")$content$file)
+#' @export
+kit_download_writer <- function(data, writer,
+                                # "The result was cleared; run again."
+                                empty = "\u7d50\u679c\u5df2\u6e05\u9664\uff0c\u8acb\u91cd\u65b0\u57f7\u884c\u3002") {
+  if (!is.function(data)) stop("`data` must be a reactive or a function with no arguments.", call. = FALSE)
+  if (!is.function(writer)) stop("`writer` must be a function(df, file).", call. = FALSE)
+  force(empty)
+  function(file) {
+    df <- shiny::isolate(data())
+    if (is.null(df)) kit_abort(empty)
+    writer(df, file)
+  }
 }
 
 #' Press a download button in tests

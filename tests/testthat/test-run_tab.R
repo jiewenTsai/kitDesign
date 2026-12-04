@@ -140,3 +140,33 @@ test_that("kit_run_tab_server(): errors, statuses from run(), confirm and guard"
     expect_match(output$status$html, "先選檔案。")
   })
 })
+
+test_that("kit_run_tab_server(): memo is cleared on each run and when the result goes stale", {
+  shiny::testServer(demo_tab, {
+    tab <- session$returned
+    expect_s3_class(tab$memo, "kit_memo")
+    session$setInputs(n = 3, run = 1)
+    tab$memo$get("rel", function() 1)
+    expect_equal(tab$memo$size(), 1)
+    session$setInputs(run = 2)
+    expect_equal(tab$memo$size(), 0)
+    tab$memo$get("rel", function() 1)
+    session$setInputs(n = 4)
+    expect_equal(tab$memo$size(), 0)
+  })
+})
+
+test_that("kit_run_tab_server(): run() is called only by the button, not by drawing the result", {
+  counted <- kit_count_calls(function() data.frame(i = 1:2))
+  shiny::testServer(function(id) shiny::moduleServer(id, function(input, output, session) {
+    kit_run_tab_server(input, output, session, "Run", run = counted$fn,
+                       done = function(res) kit_done_status("ok"),
+                       result_ui = function(res) shiny::tags$p(nrow(res)),
+                       details_ui = function(res) kit_detail("Preview", nrow(res)))
+  }), args = list(id = "t"), {
+    session$setInputs(run = 1)
+    expect_match(output$result$html, "2")
+    expect_match(output$result_details$html, "Preview")
+    expect_equal(counted$n(), 1)
+  })
+})

@@ -157,6 +157,7 @@ reference:
   - title: 下載按鈕（DownloadButton）
     contents:
       - kit_download_button
+      - kit_download_writer
       - kit_test_download
   - title: 檔案的小工具
     desc: 編碼、SPSS 變項名稱、壓縮檔路徑、開啟瀏覽器。
@@ -188,6 +189,7 @@ reference:
     contents:
       - kit_details_row
       - kit_detail
+      - kit_lazy_detail
       - kit_advanced
       - kit_settings_line
   - title: 用 R 怎麼做（CodePanel）
@@ -255,6 +257,17 @@ reference:
       - kit_keep_if_changed
       - kit_tick_ms
       - kit_file_cache
+  - title: 只算一次
+    desc: 結果只在按執行時算；慢的部分打開才算、算過的留著；測試裡數一數呼叫幾次。
+    contents:
+      - kit_memo
+      - kit_count_calls
+  - title: 開發者工具
+    desc: 每一步的秒數與尖峰記憶體、前後對照；雲端版 manifest 只換指定的套件。
+    contents:
+      - kit_bench
+      - kit_bench_compare
+      - kit_manifest_update
   - title: 對話側欄（Chat）
     desc: 和模型對話的側欄、一輪對話的各個區塊、摘要卡、用量條；接模型的部分由 app 自己寫。
     contents:

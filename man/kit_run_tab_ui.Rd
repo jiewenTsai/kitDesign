@@ -118,7 +118,9 @@ out of date);
 \item \code{state}: a reactive, the status box's state (used for the ✓ on step tabs,
 \code{\link[=kit_tab_states]{kit_tab_states()}});
 \item \code{run(...)}: runs once, just like pressing the primary button (\code{...} goes to \code{run()}; for
-example "仍要執行", "Run anyway", in a confirmation dialog).
+example "仍要執行", "Run anyway", in a confirmation dialog);
+\item \code{memo}: a \code{\link[=kit_memo]{kit_memo()}} for the slow parts of this result, cleared when a run starts and
+when the result goes out of date.
 }
 }
 \description{
@@ -139,6 +141,13 @@ cleared and the status is 【要重新執行】 ("Run again").
 \item Key results, the first cell of the details row, and "How to do it in R": rendered only when
 there is a result.
 }
+
+Compute once: \code{run()} runs only when the primary button is pressed. Everything else on the page
+(key results, details, downloads, other tabs) reads the returned \code{result()} and must not call
+the slow functions again. kitsUI used to score everyone a second time when the results page
+opened, which took 20 minutes on a large file. Slow parts that only some users open go in a
+\code{\link[=kit_lazy_detail]{kit_lazy_detail()}}, computed through the returned \code{memo}, so they are computed when opened
+and kept until the next run.
 
 Fixed output ids (without namespace): \code{settings_line}, \code{ready}, \code{run} (the button), \code{status},
 \code{result}, \code{downloads}, \code{result_details}, \code{code}, \code{next_step}.

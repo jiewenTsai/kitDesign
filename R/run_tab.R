@@ -23,6 +23,13 @@
 #' - Key results, the first cell of the details row, and "How to do it in R": rendered only when
 #'   there is a result.
 #'
+#' Compute once: `run()` runs only when the primary button is pressed. Everything else on the page
+#' (key results, details, downloads, other tabs) reads the returned `result()` and must not call
+#' the slow functions again. kitsUI used to score everyone a second time when the results page
+#' opened, which took 20 minutes on a large file. Slow parts that only some users open go in a
+#' [kit_lazy_detail()], computed through the returned `memo`, so they are computed when opened
+#' and kept until the next run.
+#'
 #' Fixed output ids (without namespace): `settings_line`, `ready`, `run` (the button), `status`,
 #' `result`, `downloads`, `result_details`, `code`, `next_step`.
 #'
@@ -51,7 +58,9 @@
 #'   - `state`: a reactive, the status box's state (used for the ✓ on step tabs,
 #'     [kit_tab_states()]);
 #'   - `run(...)`: runs once, just like pressing the primary button (`...` goes to `run()`; for
-#'     example "仍要執行", "Run anyway", in a confirmation dialog).
+#'     example "仍要執行", "Run anyway", in a confirmation dialog);
+#'   - `memo`: a [kit_memo()] for the slow parts of this result, cleared when a run starts and
+#'     when the result goes out of date.
 #' @seealso [kit_run_gate()], [kit_status()], [kit_code_panel()]
 #' @examples
 #' if (interactive()) {
@@ -147,6 +156,7 @@ kit_run_tab_server <- function(input, output, session, run_label, run, done = NU
                                details_ui = NULL, code = NULL, code_note = KIT_CODE_NOTE) {
   result <- shiny::reactiveVal(NULL)
   status <- shiny::reactiveVal(kit_status())
+  memo <- kit_memo()
   if (!is.null(ready)) kit_run_gate(session, output, ready, link = ready_link)
   if (!is.null(settings)) {
     # drawn again only when the line's text changes, not on every input it reads
@@ -159,6 +169,7 @@ kit_run_tab_server <- function(input, output, session, run_label, run, done = NU
     shiny::observeEvent(stale_on(), {
       if (!is.null(result())) {
         result(NULL)
+        memo$clear()
         status(kit_stale_status(run_label))
       }
     }, ignoreInit = TRUE)
@@ -169,6 +180,7 @@ kit_run_tab_server <- function(input, output, session, run_label, run, done = NU
   }
   run_now <- function(...) {
     result(NULL)
+    memo$clear()
     st <- if (!is.null(guard)) guard()
     if (!is.null(st)) {
       status(st)
@@ -216,6 +228,7 @@ kit_run_tab_server <- function(input, output, session, run_label, run, done = NU
     result = result,
     status = status,
     state = shiny::reactive(status()$state),
-    run = run_now
+    run = run_now,
+    memo = memo
   )
 }

@@ -63,6 +63,52 @@ kit_detail <- function(title, ..., open = FALSE) {
   )
 }
 
+#' A detail that computes its content only when opened
+#'
+#' A [kit_detail()] holding one `uiOutput()`. Shiny does not compute outputs that are not shown,
+#' and the content of a closed `<details>` is not shown, so the server's `renderUI()` for
+#' `output_id` runs only when the user opens it (and again only if what it reads changed). Use it
+#' for slow parts of a result that many users never look at: reliability, validity, a long table.
+#' In kitsUI, the results after excluding one item went from about 17 minutes to 5 seconds, plus
+#' the slow part when its detail is opened.
+#'
+#' Until the output arrives the detail shows `waiting`. To keep what was computed when the user
+#' changes a setting and comes back, compute inside `renderUI()` through a [kit_memo()].
+#'
+#' Do not set `shiny::outputOptions(output, output_id, suspendWhenHidden = FALSE)`: the content
+#' would then be computed even when closed.
+#'
+#' @param title The title, as in [kit_detail()].
+#' @param output_id The output id; inside a module, with its namespace (`ns("reliability")`).
+#' @param open Whether it starts open (then it computes at once).
+#' @param waiting The text shown until the output arrives. The default is "計算中…"
+#'   ("Computing...").
+#' @return `<details class="kit-detail kit-lazy">` with a `uiOutput()` inside.
+#' @seealso [kit_memo()], [kit_detail()]
+#' @examples
+#' kit_lazy_detail("信度", "reliability")  # "Reliability"
+#' if (interactive()) {
+#'   ui <- kit_page(kit_lazy_detail("Slow part", "slow"))
+#'   server <- function(input, output, session) {
+#'     output$slow <- shiny::renderUI({
+#'       Sys.sleep(2)  # runs only after the detail is opened
+#'       shiny::tags$p("done")
+#'     })
+#'   }
+#'   shiny::shinyApp(ui, server)
+#' }
+#' @export
+kit_lazy_detail <- function(title, output_id, open = FALSE,
+                            # "Computing..."
+                            waiting = "\u8a08\u7b97\u4e2d\u2026") {
+  out <- shiny::uiOutput(output_id, container = function(...) {
+    shiny::tags$div(..., shiny::tags$p(class = "kit-lazy-wait", waiting))
+  })
+  d <- kit_detail(title, out, open = open)
+  d$attribs$class <- paste(d$attribs$class, "kit-lazy")
+  d
+}
+
 #' Settings summary: a line of small text above the primary button or the result
 #'
 #' For example "本次：5 個檔案 · ID：各檔各自 · 全勤樣本" ("This run: 5 files · ID: per file ·

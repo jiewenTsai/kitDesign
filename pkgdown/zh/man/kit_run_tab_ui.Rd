@@ -100,7 +100,8 @@ server（\code{kit_run_tab_server()}）：傳回程式碼的函式（\code{\link
 \item \code{result}：\code{reactiveVal}，這一次的結果（還沒有、或過期了是 \code{NULL}）；
 \item \code{status}：\code{reactiveVal}，狀態框的 \code{\link[=kit_status]{kit_status()}}；
 \item \code{state}：reactive，狀態框的狀態（步驟分頁打 ✓ 用，\code{\link[=kit_tab_states]{kit_tab_states()}}）；
-\item \code{run(...)}：照按主要按鈕一樣執行一次（\code{...} 給 \code{run()}，例如確認視窗的「仍要執行」）。
+\item \code{run(...)}：照按主要按鈕一樣執行一次（\code{...} 給 \code{run()}，例如確認視窗的「仍要執行」）；
+\item \code{memo}：這個結果的慢部分用的 \code{\link[=kit_memo]{kit_memo()}}，開始執行與結果過期時清掉。
 }
 }
 \description{
@@ -116,6 +117,10 @@ server（\code{kit_run_tab_server()}）：傳回程式碼的函式（\code{\link
 \item 改了設定或資料（\code{stale_on()} 變了）而且有結果時：結果清掉，狀態是【要重新執行】。
 \item 結果的重點、細節列的第一格、用 R 怎麼做：有結果時才畫。
 }
+
+只算一次：\code{run()} 只在按主要按鈕時執行。頁面上其他的部分（結果的重點、細節、下載、其他分頁）讀回傳的
+\code{result()}，不要再呼叫慢的函式。kitsUI 以前打開結果頁時會把每個人再計分一次，大檔要 20 分鐘。
+只有部分使用者會打開的慢部分放進 \code{\link[=kit_lazy_detail]{kit_lazy_detail()}}，透過回傳的 \code{memo} 計算：打開才算，留到下一次執行。
 
 固定的 output id（不加 namespace）：\code{settings_line}、\code{ready}、\code{run}（按鈕）、\code{status}、
 \code{result}、\code{downloads}、\code{result_details}、\code{code}、\code{next_step}。

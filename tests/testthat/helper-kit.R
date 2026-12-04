@@ -32,3 +32,11 @@ fake_session <- function(prefix = "mod") {
   class(e) <- "ShinySession"
   e
 }
+
+# a temporary folder removed when the test ends
+withr_tempdir <- function(env = parent.frame()) {
+  d <- tempfile("kit-")
+  dir.create(d)
+  withr::defer(unlink(d, recursive = TRUE), envir = env)
+  d
+}

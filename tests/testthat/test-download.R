@@ -192,3 +192,21 @@ test_that("下載失敗：在這個 session 跳出紅色通知（不會自己消
   expect_message(res <- kit_test_download(session, "dl"), "先算分數")
   expect_equal(res$status, 500)
 })
+
+test_that("kit_download_writer(): reads the data on click and keeps no data", {
+  session <- shiny::MockShinySession$new()
+  data <- shiny::reactiveVal(data.frame(x = 1:3))
+  content <- kit_download_writer(data, function(df, file) utils::write.csv(df, file, row.names = FALSE))
+  expect_setequal(ls(environment(content)), c("data", "writer", "empty"))
+  b <- kit_download_button(session, "dl", "CSV", "a.csv", content)
+  data(data.frame(x = 4:5))   # changed after the button was drawn: the click gets the new data
+  res <- kit_test_download(session, "dl")
+  expect_equal(readLines(res$content$file), c('"x"', "4", "5"))
+  data(NULL)
+  res <- kit_test_download(session, "dl")
+  expect_equal(res$status, 500L)
+  body <- if (is.raw(res$content)) rawToChar(res$content) else paste(res$content, collapse = "")
+  expect_match(body, "結果已清除")
+  expect_error(kit_download_writer(1, identity), "reactive")
+  expect_error(kit_download_writer(function() 1, 1), "writer")
+})

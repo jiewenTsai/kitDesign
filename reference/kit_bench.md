@@ -52,6 +52,6 @@ b <- kit_bench(
 )
 b
 #>  step seconds peak_mb
-#>  make       0      82
-#>  sort       0      83
+#>  make    0.00      82
+#>  sort    0.01      83
 ```

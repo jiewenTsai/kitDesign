@@ -23,7 +23,10 @@
   temp file ending in `.gz`.
 
 - `kit_open_browser()`: opens the URL in the default browser (on
-  Windows, unaffected by the RStudio viewer).
+  Windows, unaffected by the RStudio viewer). In WSL (Linux on Windows),
+  where R's default `xdg-open` usually has no browser to open, it uses
+  the Windows browser (`wslview` or `explorer.exe`), unless a browser
+  was set with `options(browser = )` or `R_BROWSER`.
 
 ## Usage
 

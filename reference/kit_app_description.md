@@ -50,9 +50,9 @@ Search order:
 ``` r
 kit_app_description("kitDesign")
 #> $version
-#> [1] "0.11.0"
+#> [1] "0.11.1"
 #> 
 #> $date
-#> [1] "2026-12-05"
+#> [1] "2026-12-07"
 #> 
 ```

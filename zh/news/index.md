@@ -1,5 +1,21 @@
 # Changelog
 
+## kitDesign 0.11.1 (2026-12-07)
+
+patch：在 WSL 裡打開 app 時，用 Windows 的瀏覽器。
+
+### 修正
+
+- [`kit_open_browser()`](https://jiewentsai.github.io/kitDesign/zh/reference/kit_files.md)
+  在 WSL（Windows 上的 Linux）改用 Windows 的瀏覽器開網址：有 `wslview`
+  用它，沒有就用 `explorer.exe`。R 在 Linux 預設用 `xdg-open`，但 WSL
+  通常沒有設定預設瀏覽器，`xdg-open` 會退到 `www-browser` （Ubuntu 26.04
+  的 WSL 是文字介面的
+  w3m），在終端機裡開或什麼都沒開，學員只看得到「Listening on
+  <http://127.0.0.1>:…」。 kitsUI 的 `run_kitsui()`、kitJoin 的
+  `run_kitjoin()` 與桌面捷徑都經過這個函式。用 `options(browser = )` 或
+  `R_BROWSER` 指定了瀏覽器時照舊；不是 WSL 時照舊。
+
 ## kitDesign 0.11.0 (2026-12-05)
 
 minor：kitsUI 與 kitJoin 變快、變省記憶體的做法放進來。舊的 app

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,15 @@
       <small>Source: <a href="https://github.com/jiewenTsai/kitDesign/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.1" id="kitdesign-0111-2026-12-07">kitDesign 0.11.1 (2026-12-07)<a class="anchor" aria-label="anchor" href="#kitdesign-0111-2026-12-07"></a></h2>
+<p>patch：在 WSL 裡打開 app 時，用 Windows 的瀏覽器。</p>
+<div class="section level3">
+<h3 id="修正-0-11-1">修正<a class="anchor" aria-label="anchor" href="#%E4%BF%AE%E6%AD%A3-0-11-1"></a></h3>
+<ul><li>
+<code><a href="../reference/kit_files.html">kit_open_browser()</a></code> 在 WSL（Windows 上的 Linux）改用 Windows 的瀏覽器開網址：有 <code>wslview</code> 用它，沒有就用 <code>explorer.exe</code>。R 在 Linux 預設用 <code>xdg-open</code>，但 WSL 通常沒有設定預設瀏覽器，<code>xdg-open</code> 會退到 <code>www-browser</code> （Ubuntu 26.04 的 WSL 是文字介面的 w3m），在終端機裡開或什麼都沒開，學員只看得到「Listening on <a href="http://127.0.0.1" class="external-link uri">http://127.0.0.1</a>:…」。 kitsUI 的 <code>run_kitsui()</code>、kitJoin 的 <code>run_kitjoin()</code> 與桌面捷徑都經過這個函式。用 <code>options(browser = )</code> 或 <code>R_BROWSER</code> 指定了瀏覽器時照舊；不是 WSL 時照舊。</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.11.0" id="kitdesign-0110-2026-12-05">kitDesign 0.11.0 (2026-12-05)<a class="anchor" aria-label="anchor" href="#kitdesign-0110-2026-12-05"></a></h2>
 <p>minor：kitsUI 與 kitJoin 變快、變省記憶體的做法放進來。舊的 app 不用改；新寫法見各函式說明。</p>

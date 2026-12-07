@@ -16,7 +16,9 @@
 #' - `kit_gz_path()`: readr decides whether to decompress from the extension; if the path does not end
 #'   in `.gz`, it copies the file to a temp file ending in `.gz`.
 #' - `kit_open_browser()`: opens the URL in the default browser (on Windows, unaffected by the
-#'   RStudio viewer).
+#'   RStudio viewer). In WSL (Linux on Windows), where R's default `xdg-open` usually has no
+#'   browser to open, it uses the Windows browser (`wslview` or `explorer.exe`), unless a browser
+#'   was set with `options(browser = )` or `R_BROWSER`.
 #'
 #' @param x A character vector (`kit_fix_utf8_chr()`) or a single string (`kit_truncate_bytes()`).
 #' @param df A data frame.
@@ -137,8 +139,31 @@ kit_gz_path <- function(path) {
 kit_open_browser <- function(url) {
   if (.Platform$OS.type == "windows") {
     utils::browseURL(url, browser = NULL)
+    return(invisible(NULL))
+  }
+  wsl <- kit_wsl_browser()
+  if (nzchar(wsl)) {
+    system2(wsl, shQuote(url), wait = FALSE, stdout = FALSE, stderr = FALSE)
   } else {
     utils::browseURL(url)
   }
   invisible(NULL)
+}
+
+# WSL（Windows 上的 Linux）：R 預設用 xdg-open 開網址，但 WSL 通常沒有設定預設瀏覽器，
+# xdg-open 會退到 www-browser（例如文字介面的 w3m），在終端機裡開，或什麼都沒開。
+# 這時改用 Windows 的瀏覽器：wslview（wslu）或 explorer.exe。使用者自己設了瀏覽器
+# （options(browser = ) 或 R_BROWSER 不是 xdg-open）就照他的。不是 WSL 時回傳 ""。
+kit_wsl_browser <- function(browser = getOption("browser"),
+                            osrelease = "/proc/sys/kernel/osrelease",
+                            distro = Sys.getenv("WSL_DISTRO_NAME"),
+                            which = Sys.which) {
+  if (!is.character(browser) || length(browser) != 1 || basename(browser) != "xdg-open") return("")
+  rel <- if (file.exists(osrelease)) readLines(osrelease, warn = FALSE) else character(0)
+  if (!nzchar(distro) && !any(grepl("microsoft", rel, ignore.case = TRUE))) return("")
+  for (p in c("wslview", "explorer.exe")) {
+    path <- unname(which(p))
+    if (nzchar(path)) return(path)
+  }
+  ""
 }

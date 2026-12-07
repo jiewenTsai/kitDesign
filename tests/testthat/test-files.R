@@ -42,3 +42,26 @@ test_that("kit_sav_safe_names() renames many same-named columns quickly and skip
   expect_false(anyDuplicated(toupper(many)) > 0)
   expect_equal(many[c(1, 2, 3000)], c("item", "item_2", "item_3000"))
 })
+
+test_that("kit_wsl_browser uses the Windows browser only in WSL with the default xdg-open", {
+  wsl_rel <- withr::local_tempfile(lines = "6.6.114.1-microsoft-standard-WSL2")
+  linux_rel <- withr::local_tempfile(lines = "6.8.0-45-generic")
+  have <- function(...) {
+    paths <- c(...)
+    function(p) stats::setNames(if (p %in% names(paths)) paths[[p]] else "", p)
+  }
+  explorer <- have(explorer.exe = "/mnt/c/WINDOWS/explorer.exe")
+  # WSL, found from the kernel name or from WSL_DISTRO_NAME
+  expect_identical(kit_wsl_browser("xdg-open", wsl_rel, "", explorer), "/mnt/c/WINDOWS/explorer.exe")
+  expect_identical(kit_wsl_browser("/usr/bin/xdg-open", linux_rel, "Ubuntu", explorer),
+                   "/mnt/c/WINDOWS/explorer.exe")
+  # wslview first when it is there
+  both <- have(wslview = "/usr/bin/wslview", explorer.exe = "/mnt/c/WINDOWS/explorer.exe")
+  expect_identical(kit_wsl_browser("xdg-open", wsl_rel, "", both), "/usr/bin/wslview")
+  # not WSL, a browser the user chose, or nothing to open with: R's own browseURL()
+  expect_identical(kit_wsl_browser("xdg-open", linux_rel, "", explorer), "")
+  expect_identical(kit_wsl_browser("firefox", wsl_rel, "Ubuntu", explorer), "")
+  expect_identical(kit_wsl_browser(function(url) NULL, wsl_rel, "Ubuntu", explorer), "")
+  expect_identical(kit_wsl_browser("xdg-open", wsl_rel, "Ubuntu", have()), "")
+  expect_identical(kit_wsl_browser("xdg-open", tempfile(), "", explorer), "")
+})

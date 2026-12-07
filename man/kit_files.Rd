@@ -58,7 +58,9 @@ half.
 \item \code{kit_gz_path()}: readr decides whether to decompress from the extension; if the path does not end
 in \code{.gz}, it copies the file to a temp file ending in \code{.gz}.
 \item \code{kit_open_browser()}: opens the URL in the default browser (on Windows, unaffected by the
-RStudio viewer).
+RStudio viewer). In WSL (Linux on Windows), where R's default \code{xdg-open} usually has no
+browser to open, it uses the Windows browser (\code{wslview} or \code{explorer.exe}), unless a browser
+was set with \code{options(browser = )} or \code{R_BROWSER}.
 }
 }
 \examples{

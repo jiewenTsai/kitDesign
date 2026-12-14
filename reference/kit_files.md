@@ -26,7 +26,10 @@
   Windows, unaffected by the RStudio viewer). In WSL (Linux on Windows),
   where R's default `xdg-open` usually has no browser to open, it uses
   the Windows browser (`wslview` or `explorer.exe`), unless a browser
-  was set with `options(browser = )` or `R_BROWSER`.
+  was set with `options(browser = )` or `R_BROWSER`. When the browser
+  cannot be opened (for example, the Windows account has no default
+  browser), it prints the address to type instead of stopping: the app
+  keeps running.
 
 ## Usage
 
@@ -43,7 +46,7 @@ kit_truncate_bytes(x, max_bytes)
 
 kit_gz_path(path)
 
-kit_open_browser(url)
+kit_open_browser(url, open = kit_open_browser_now)
 ```
 
 ## Arguments
@@ -72,6 +75,10 @@ kit_open_browser(url)
 - url:
 
   A URL.
+
+- open:
+
+  The function that opens `url`; for tests.
 
 ## Value
 

@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -47,6 +47,15 @@
       <small>Source: <a href="https://github.com/jiewenTsai/kitDesign/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.11.2" id="kitdesign-0112-2026-12-14">kitDesign 0.11.2 (2026-12-14)<a class="anchor" aria-label="anchor" href="#kitdesign-0112-2026-12-14"></a></h2>
+<p>patch：打不開瀏覽器時，app 不再關掉。</p>
+<div class="section level3">
+<h3 id="修正-0-11-2">修正<a class="anchor" aria-label="anchor" href="#%E4%BF%AE%E6%AD%A3-0-11-2"></a></h3>
+<ul><li>
+<code><a href="../reference/kit_files.html">kit_open_browser()</a></code> 打不開瀏覽器時（例如 Windows 帳號還沒有預設瀏覽器，<code><a href="https://rdrr.io/r/utils/browseURL.html" class="external-link">browseURL()</a></code> 回「file association for ‘<a href="http://127.0.0.1" class="external-link uri">http://127.0.0.1</a>:…’ not available or invalid」），改印出網址請使用者自己打開瀏覽器，app 繼續執行。原本這個錯誤會讓 <code><a href="https://rdrr.io/pkg/shiny/man/runApp.html" class="external-link">shiny::runApp()</a></code> 停下來，桌面捷徑顯示「啟動失敗」，但其實 app 已經在執行。用 runas 開的學生帳號實測時發現。 kitsUI 的 <code>run_kitsui()</code>、kitJoin 的 <code>run_kitjoin()</code> 與桌面捷徑都經過這個函式。</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.11.1" id="kitdesign-0111-2026-12-07">kitDesign 0.11.1 (2026-12-07)<a class="anchor" aria-label="anchor" href="#kitdesign-0111-2026-12-07"></a></h2>
 <p>patch：在 WSL 裡打開 app 時，用 Windows 的瀏覽器。</p>

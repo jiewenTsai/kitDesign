@@ -18,6 +18,8 @@ kit_open_browser(): opens the URL in the default browser (on Windows, unaffected
 RStudio viewer). In WSL (Linux on Windows), where R's default xdg-open usually has no
 browser to open, it uses the Windows browser (wslview or explorer.exe), unless a browser
 was set with options(browser = ) or R_BROWSER.
+When the browser cannot be opened (for example, the Windows account has no default browser),
+it prints the address to type instead of stopping: the app keeps running.
 
 "><meta property="og:description" content="
 
@@ -38,6 +40,8 @@ kit_open_browser(): opens the URL in the default browser (on Windows, unaffected
 RStudio viewer). In WSL (Linux on Windows), where R's default xdg-open usually has no
 browser to open, it uses the Windows browser (wslview or explorer.exe), unless a browser
 was set with options(browser = ) or R_BROWSER.
+When the browser cannot be opened (for example, the Windows account has no default browser),
+it prints the address to type instead of stopping: the app keeps running.
 
 "><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;700&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap"></head><body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -47,7 +51,7 @@ was set with options(browser = ) or R_BROWSER.
 
     <a class="navbar-brand me-2" href="../index.html">kitDesign</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.1</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.11.2</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -106,7 +110,9 @@ in <code>.gz</code>, it copies the file to a temp file ending in <code>.gz</code
 <li><p><code>kit_open_browser()</code>: opens the URL in the default browser (on Windows, unaffected by the
 RStudio viewer). In WSL (Linux on Windows), where R's default <code>xdg-open</code> usually has no
 browser to open, it uses the Windows browser (<code>wslview</code> or <code>explorer.exe</code>), unless a browser
-was set with <code>options(browser = )</code> or <code>R_BROWSER</code>.</p></li>
+was set with <code>options(browser = )</code> or <code>R_BROWSER</code>.
+When the browser cannot be opened (for example, the Windows account has no default browser),
+it prints the address to type instead of stopping: the app keeps running.</p></li>
 </ul></div>
 
     <div class="section level2">
@@ -123,7 +129,7 @@ was set with <code>options(browser = )</code> or <code>R_BROWSER</code>.</p></li
 <span></span>
 <span><span class="fu">kit_gz_path</span><span class="op">(</span><span class="va">path</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu">kit_open_browser</span><span class="op">(</span><span class="va">url</span><span class="op">)</span></span></code></pre></div>
+<span><span class="fu">kit_open_browser</span><span class="op">(</span><span class="va">url</span>, open <span class="op">=</span> <span class="va">kit_open_browser_now</span><span class="op">)</span></span></code></pre></div>
     </div>
 
     <div class="section level2">
@@ -152,6 +158,10 @@ was set with <code>options(browser = )</code> or <code>R_BROWSER</code>.</p></li
 
 <dt id="arg-url">url<a class="anchor" aria-label="anchor" href="#arg-url"></a></dt>
 <dd><p>A URL.</p></dd>
+
+
+<dt id="arg-open">open<a class="anchor" aria-label="anchor" href="#arg-open"></a></dt>
+<dd><p>The function that opens <code>url</code>; for tests.</p></dd>
 
 </dl></div>
     <div class="section level2">

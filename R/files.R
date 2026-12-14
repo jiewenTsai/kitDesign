@@ -19,6 +19,8 @@
 #'   RStudio viewer). In WSL (Linux on Windows), where R's default `xdg-open` usually has no
 #'   browser to open, it uses the Windows browser (`wslview` or `explorer.exe`), unless a browser
 #'   was set with `options(browser = )` or `R_BROWSER`.
+#'   When the browser cannot be opened (for example, the Windows account has no default browser),
+#'   it prints the address to type instead of stopping: the app keeps running.
 #'
 #' @param x A character vector (`kit_fix_utf8_chr()`) or a single string (`kit_truncate_bytes()`).
 #' @param df A data frame.
@@ -26,6 +28,7 @@
 #' @param max_bytes Maximum number of bytes.
 #' @param path A file path.
 #' @param url A URL.
+#' @param open The function that opens `url`; for tests.
 #' @return An object of the same kind as the input; `kit_is_valid_utf8_df()` gives `TRUE` / `FALSE`;
 #'   `kit_open_browser()` gives `NULL`.
 #' @examples
@@ -120,6 +123,8 @@ kit_sav_safe_names <- function(cols) {
   out
 }
 
+#' @rdname kit_files
+#' @export
 kit_truncate_bytes <- function(x, max_bytes) {
   while (nchar(x, "bytes") > max_bytes) x <- substr(x, 1, nchar(x) - 1)
   x
@@ -136,7 +141,21 @@ kit_gz_path <- function(path) {
 
 #' @rdname kit_files
 #' @export
-kit_open_browser <- function(url) {
+kit_open_browser <- function(url, open = kit_open_browser_now) {
+  # shiny::runApp() calls this after the app is already listening. An error here (Windows says
+  # "file association for 'http://...' not available" when the account has no default browser)
+  # would stop the app, and the desktop shortcut would report a failed start. Say what to type
+  # instead and keep the app running.
+  tryCatch(open(url), error = function(e) {
+    # 原文：✖ 沒辦法自動打開瀏覽器：<原因>
+    #       app 已經在執行。請自己打開瀏覽器（Edge、Chrome 都可以），在網址列輸入：<網址>
+    message("\u2716 \u6c92\u8fa6\u6cd5\u81ea\u52d5\u6253\u958b\u700f\u89bd\u5668\uff1a", conditionMessage(e))
+    message("app \u5df2\u7d93\u5728\u57f7\u884c\u3002\u8acb\u81ea\u5df1\u6253\u958b\u700f\u89bd\u5668\uff08Edge\u3001Chrome \u90fd\u53ef\u4ee5\uff09\uff0c\u5728\u7db2\u5740\u5217\u8f38\u5165\uff1a", url)
+  })
+  invisible(NULL)
+}
+
+kit_open_browser_now <- function(url) {
   if (.Platform$OS.type == "windows") {
     utils::browseURL(url, browser = NULL)
     return(invisible(NULL))

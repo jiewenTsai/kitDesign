@@ -65,3 +65,17 @@ test_that("kit_wsl_browser uses the Windows browser only in WSL with the default
   expect_identical(kit_wsl_browser("xdg-open", wsl_rel, "Ubuntu", have()), "")
   expect_identical(kit_wsl_browser("xdg-open", tempfile(), "", explorer), "")
 })
+
+test_that("kit_open_browser keeps the app running when no browser can be opened", {
+  # Windows without a default browser: browseURL() stops with "file association ... not available"
+  fail <- function(url) stop("file association for '", url, "' not available or invalid")
+  msgs <- testthat::capture_messages(res <- kit_open_browser("http://127.0.0.1:5018", open = fail))
+  expect_null(res)
+  expect_length(msgs, 2)
+  expect_match(msgs[1], "file association", fixed = TRUE)
+  expect_match(msgs[2], "http://127.0.0.1:5018", fixed = TRUE)
+  # an opener that works: no message, and it gets the address
+  got <- NULL
+  expect_silent(kit_open_browser("http://127.0.0.1:1", open = function(url) got <<- url))
+  expect_identical(got, "http://127.0.0.1:1")
+})

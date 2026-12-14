@@ -1,3 +1,14 @@
+# kitDesign 0.11.2 (2026-12-14)
+
+patch：打不開瀏覽器時，app 不再關掉。
+
+## 修正
+
+* `kit_open_browser()` 打不開瀏覽器時（例如 Windows 帳號還沒有預設瀏覽器，`browseURL()` 回「file association for
+  'http://127.0.0.1:…' not available or invalid」），改印出網址請使用者自己打開瀏覽器，app 繼續執行。原本這個錯誤會讓
+  `shiny::runApp()` 停下來，桌面捷徑顯示「啟動失敗」，但其實 app 已經在執行。用 runas 開的學生帳號實測時發現。
+  kitsUI 的 `run_kitsui()`、kitJoin 的 `run_kitjoin()` 與桌面捷徑都經過這個函式。
+
 # kitDesign 0.11.1 (2026-12-07)
 
 patch：在 WSL 裡打開 app 時，用 Windows 的瀏覽器。

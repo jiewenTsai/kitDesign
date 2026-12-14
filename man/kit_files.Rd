@@ -23,7 +23,7 @@ kit_truncate_bytes(x, max_bytes)
 
 kit_gz_path(path)
 
-kit_open_browser(url)
+kit_open_browser(url, open = kit_open_browser_now)
 }
 \arguments{
 \item{x}{A character vector (\code{kit_fix_utf8_chr()}) or a single string (\code{kit_truncate_bytes()}).}
@@ -37,6 +37,8 @@ kit_open_browser(url)
 \item{path}{A file path.}
 
 \item{url}{A URL.}
+
+\item{open}{The function that opens \code{url}; for tests.}
 }
 \value{
 An object of the same kind as the input; \code{kit_is_valid_utf8_df()} gives \code{TRUE} / \code{FALSE};
@@ -61,6 +63,8 @@ in \code{.gz}, it copies the file to a temp file ending in \code{.gz}.
 RStudio viewer). In WSL (Linux on Windows), where R's default \code{xdg-open} usually has no
 browser to open, it uses the Windows browser (\code{wslview} or \code{explorer.exe}), unless a browser
 was set with \code{options(browser = )} or \code{R_BROWSER}.
+When the browser cannot be opened (for example, the Windows account has no default browser),
+it prints the address to type instead of stopping: the app keeps running.
 }
 }
 \examples{
